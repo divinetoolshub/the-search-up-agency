@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-navy: #0a1a3c;
+  --color-brand: #1f6bff;
+  --color-sky: #12b5ff;
+  --color-mist: #eef3fc;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-spin-slow: spin 28s linear infinite;
+}
+
+:root {
+  --sy: 0;
+}
+
+html {
+  scroll-behavior: auto;
+  overscroll-behavior-y: none;
+}
+
+section {
+  contain: layout style;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-navy);
+  background: #fff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+/* ---------- Scroll reveal ---------- */
+.rv {
+  opacity: 0;
+  transition:
+    opacity 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    transform 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    filter 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+  will-change: transform, opacity;
+}
+.rv[data-v="up"] { transform: translateY(54px); }
+.rv[data-v="down"] { transform: translateY(-40px); }
+.rv[data-v="left"] { transform: translateX(-70px); }
+.rv[data-v="right"] { transform: translateX(70px); }
+.rv[data-v="scale"] { transform: scale(0.88); }
+.rv[data-v="blur"] { transform: translateY(24px); filter: blur(14px); }
+.rv.in { opacity: 1; transform: none; filter: none; }
+
+/* ---------- Split-word headline reveal ---------- */
+.w-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.w-in {
+  display: inline-block;
+  transform: translateY(115%) rotate(4deg);
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
+  transform-origin: left bottom;
+}
+.in .w-in { transform: none; }
+
+/* ---------- Keyframes ---------- */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-22px) rotate(calc(var(--r, 0deg) + 10deg)); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes pulse-radar {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  50% { opacity: 0.45; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes ring-dash {
+  to { stroke-dashoffset: -1000; }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; filter: drop-shadow(0 0 15px rgba(18, 181, 255, 0.4)); }
+  50% { opacity: 0.85; filter: drop-shadow(0 0 30px rgba(18, 181, 255, 0.8)); }
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(26px) scale(0.97); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes bar-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 520; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drop {
+  0% { transform: translateY(-120vh) rotate(-40deg); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: translateY(0) rotate(var(--r, 0deg)); opacity: 1; }
+}
+
+.card-in { animation: card-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.logo-bar { transform-box: fill-box; transform-origin: bottom; animation: bar-grow 1s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.logo-arrow { stroke-dasharray: 520; animation: draw 1.6s 0.3s ease-out both; }
+.logo-head { animation: pop 0.5s 1.5s both; transform-box: fill-box; transform-origin: center; }
+
+.drop-shape { opacity: 0; }
+.in .drop-shape { animation: drop 1.4s cubic-bezier(0.3, 1.2, 0.5, 1) var(--d, 0ms) both; }
+
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* shapes */
+.clip-tri { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.clip-star { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.clip-hex { clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
+.clip-cross { clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv, .w-in { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  .marquee-track, .animate-float, .animate-float-slow, .animate-spin-slow { animation: none !important; }
+  .drop-shape { opacity: 1; animation: none !important; }
+}
