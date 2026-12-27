@@ -13,10 +13,6 @@
   --animate-spin-slow: spin 28s linear infinite;
 }
 
-:root {
-  --sy: 0;
-}
-
 html {
   scroll-behavior: auto;
   overscroll-behavior-y: none;
@@ -84,18 +80,6 @@ h1, h2, h3, h4, h5 {
 @keyframes pulse-ring {
   0% { transform: scale(0.9); opacity: 0.7; }
   100% { transform: scale(1.6); opacity: 0; }
-}
-@keyframes pulse-radar {
-  0% { transform: scale(0.6); opacity: 0.9; }
-  50% { opacity: 0.45; }
-  100% { transform: scale(2.2); opacity: 0; }
-}
-@keyframes ring-dash {
-  to { stroke-dashoffset: -1000; }
-}
-@keyframes glow-pulse {
-  0%, 100% { opacity: 0.4; filter: drop-shadow(0 0 15px rgba(18, 181, 255, 0.4)); }
-  50% { opacity: 0.85; filter: drop-shadow(0 0 30px rgba(18, 181, 255, 0.8)); }
 }
 @keyframes card-in {
   from { opacity: 0; transform: translateY(26px) scale(0.97); filter: blur(6px); }

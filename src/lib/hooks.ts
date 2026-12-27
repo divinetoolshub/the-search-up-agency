@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -178,15 +178,4 @@ export function useCountUp(target: number, active: boolean, duration = 1400) {
     return () => cancelAnimationFrame(raf);
   }, [active, target, duration]);
   return n;
-}
-
-export function useIsDesktop(bp = 1024) {
-  const get = useCallback(() => (typeof window === "undefined" ? true : window.innerWidth >= bp), [bp]);
-  const [d, setD] = useState(get);
-  useEffect(() => {
-    const on = () => setD(get());
-    window.addEventListener("resize", on, { passive: true });
-    return () => window.removeEventListener("resize", on);
-  }, [get]);
-  return d;
 }

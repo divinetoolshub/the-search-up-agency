@@ -2,8 +2,6 @@ import { useState } from "react";
 import {
   TrendingUp,
   Search,
-  DollarSign,
-  ArrowUpRight,
   ShieldCheck,
   Star,
   CheckCircle,

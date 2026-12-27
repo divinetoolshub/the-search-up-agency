@@ -4,7 +4,6 @@ import {
   DollarSign,
   Users,
   Percent,
-  Sparkles,
   ArrowUpRight,
   Zap,
   Target,
@@ -32,15 +31,6 @@ export default function GrowthSimulator() {
 
   const revenueUpside = projectedMonthlyRevenue - currentMonthlyRevenue;
   const annualUpside = revenueUpside * 12;
-
-  // Chart coordinate calculation for smooth SVG curve
-  const chartPoints = [
-    { m: "M0", val: currentMonthlyRevenue },
-    { m: "M2", val: Math.round(currentMonthlyRevenue * 1.35) },
-    { m: "M4", val: Math.round(currentMonthlyRevenue * 1.85) },
-    { m: "M6", val: Math.round(currentMonthlyRevenue * 2.4) },
-    { m: "M8", val: projectedMonthlyRevenue },
-  ];
 
   return (
     <section
