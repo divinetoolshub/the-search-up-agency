@@ -1,390 +1,219 @@
 import { useState } from "react";
-import { MapPin, ZoomIn, X, Star, Sparkles, TrendingUp, PhoneCall } from "lucide-react";
+import { MapPin, ZoomIn, X, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
 import { Reveal, Words } from "./Reveal";
 import { cn } from "../utils/cn";
 
-type ProofTab = "gmb" | "maps" | "ai" | "llm" | "gsc";
+type ProofTab = "all" | "maps" | "ai" | "organic";
 
 interface ProofCard {
   id: string;
-  tab: ProofTab;
+  tab: Exclude<ProofTab, "all">;
   title: string;
-  subtitle: string;
-  kind: "gmb-graph" | "map-pack" | "ai-overview" | "gsc-chart";
-  metric: string;
-  delta: string;
   query: string;
-  city: string;
-  points?: number[];
+  badge: string;
+  image: string;
+  alt: string;
 }
 
 interface ClientProof {
   num: string;
   name: string;
   location: string;
+  url: string;
+  displayUrl: string;
   headline: string;
   desc: string;
   theme: "light" | "blue";
   kpis: { val: string; label: string; sub: string }[];
-  tabCounts: Record<ProofTab, number>;
-  defaultTab: ProofTab;
   proofs: ProofCard[];
 }
 
 const clients: ClientProof[] = [
   {
     num: "/01",
-    name: "Amar Towing",
-    location: "West Covina, CA",
-    headline: "#1 in the Map Pack for six towing searches",
-    desc: "Competing for emergency search traffic against half a dozen West Covina towing operators. A full Google Business Profile build-out and local SEO push aimed at the highest-intent emergency searches.",
+    name: "Jas Computer Repairs & Sales",
+    location: "Jacksonville, FL",
+    url: "https://www.jascomputersrepair.com/",
+    displayUrl: "jascomputersrepair.com",
+    headline: "#1 Organic, Top-3 Map Pack & #1 AI Overview in Jacksonville",
+    desc: "Competing against national chains like uBreakiFix and Thumbtack across Duval County. Our technical SEO, service-area landing pages, and Google Business Profile sprint pushed Jas Computer Repairs to #1 organic and #1 in Google AI Overviews.",
     theme: "light",
     kpis: [
-      { val: "4,581", label: "Profile interactions", sub: "+125.4%" },
-      { val: "817", label: "Calls from profile", sub: "+42.2%" },
-      { val: "52.3K", label: "Search clicks", sub: "5.81M impressions" },
+      { val: "4.9★", label: "316 Google reviews", sub: "Verified GBP" },
+      { val: "#1 Rank", label: "Organic SERP", sub: "laptop repair jacksonville fl" },
+      { val: "AI Overview", label: "#1 Quick Comparison", sub: "HP & Dell laptop repair" },
     ],
-    tabCounts: { gmb: 2, maps: 6, ai: 8, llm: 9, gsc: 2 },
-    defaultTab: "gmb",
     proofs: [
       {
-        id: "amar-1",
-        tab: "gmb",
-        title: "Business Profile Interactions",
-        subtitle: "Feb 2026 – Aug 2026 · Verified GBP",
-        kind: "gmb-graph",
-        metric: "4,581",
-        delta: "+125.4% vs prior period",
-        query: "24/7 emergency towing West Covina",
-        city: "West Covina, CA",
-        points: [18, 28, 34, 42, 55, 76, 94],
+        id: "jas-organic",
+        tab: "organic",
+        title: "#1 Organic Google Ranking",
+        query: "laptop repair in jacksonville fl",
+        badge: "#1 Organic",
+        image: "/proof/jas-computer-organic-1.jpg",
+        alt: "Jas Computer Repairs ranking #1 organically on Google for laptop repair in Jacksonville FL",
       },
       {
-        id: "amar-2",
-        tab: "gmb",
-        title: "Calls Made From Business Profile",
-        subtitle: "Direct mobile click-to-call leads",
-        kind: "gmb-graph",
-        metric: "817",
-        delta: "+42.2% inbound calls",
-        query: "towing near me",
-        city: "West Covina, CA",
-        points: [24, 30, 38, 48, 60, 74, 90],
-      },
-      {
-        id: "amar-3",
-        tab: "maps",
-        title: "Google Map Pack #1 — Emergency Towing",
-        subtitle: "Top 3 Local Pack screenshot",
-        kind: "map-pack",
-        metric: "#1 Rank",
-        delta: "4.9★ (214 reviews)",
-        query: "towing service west covina ca",
-        city: "West Covina, CA",
-      },
-      {
-        id: "amar-4",
-        tab: "maps",
-        title: "Google Map Pack #1 — Roadside Assistance",
-        subtitle: "Top 3 Local Pack screenshot",
-        kind: "map-pack",
-        metric: "#1 Rank",
-        delta: "Open 24 Hours",
-        query: "roadside assistance west covina",
-        city: "West Covina, CA",
-      },
-      {
-        id: "amar-5",
+        id: "jas-ai",
         tab: "ai",
-        title: "Google AI Overview Citation",
-        subtitle: "Recommended #1 provider in AI snapshot",
-        kind: "ai-overview",
-        metric: "Cited #1",
-        delta: "AI Overview",
-        query: "best 24 hour towing in West Covina",
-        city: "West Covina, CA",
+        title: "Google AI Overview — #1 Pick & Comparison",
+        query: "hp laptop repair in jacksonville fl",
+        badge: "AI Overview #1",
+        image: "/proof/jas-computer-ai-overview.jpg",
+        alt: "Jas Computer Repairs featured #1 in Google AI Overview for HP laptop repair in Jacksonville FL",
       },
       {
-        id: "amar-6",
-        tab: "llm",
-        title: "ChatGPT & Perplexity Recommendation",
-        subtitle: "Named directly by AI assistants",
-        kind: "ai-overview",
-        metric: "Top Pick",
-        delta: "LLM Visibility",
-        query: "who is the fastest tow truck in West Covina?",
-        city: "West Covina, CA",
-      },
-      {
-        id: "amar-7",
-        tab: "gsc",
-        title: "Google Search Console — 12-Month Growth",
-        subtitle: "52.3K organic clicks · 5.81M impressions",
-        kind: "gsc-chart",
-        metric: "52.3K",
-        delta: "5.81M Impressions",
-        query: "Organic Search Performance",
-        city: "West Covina, CA",
-        points: [12, 22, 35, 50, 68, 84, 98],
+        id: "jas-maps",
+        tab: "maps",
+        title: "Google Map Pack Top 3 — Jacksonville, FL",
+        query: "laptop repair in jacksonville fl",
+        badge: "Map Pack",
+        image: "/proof/jas-computer-mappack.jpg",
+        alt: "Jas Computer Repairs in Google Map Pack for laptop repair in Jacksonville FL",
       },
     ],
   },
   {
     num: "/02",
-    name: "Austin Dumpsters",
-    location: "Austin, TX",
-    headline: "In the Map Pack across Austin, Georgetown and Liberty Hill",
-    desc: "Dumpster rental is searched town by town, so the work targeted each service area separately. The business now appears in the Map Pack for residential and commercial dumpster searches around Austin and is recommended by AI assistants.",
+    name: "Tax Maven",
+    location: "New Windsor & Hudson Valley, NY",
+    url: "https://www.taxmaven24.com/",
+    displayUrl: "taxmaven24.com",
+    headline: "Map Pack & AI Overview across New Windsor and Hudson Valley",
+    desc: "Tax preparation and accounting are fiercely local across New York's Hudson Valley. We optimized Tax Maven's entity signals, Enrolled Agent service pages, and local citations so they appear in the Map Pack and Google AI Overviews across multiple towns.",
     theme: "blue",
     kpis: [
-      { val: "5.0★", label: "108 Google reviews", sub: "Verified rating" },
-      { val: "Map Pack", label: "Dumpster rental", sub: "3 target cities" },
-      { val: "AI + LLMs", label: "Recommended by name", sub: "ChatGPT & Gemini" },
+      { val: "5.0★", label: "Perfect Google rating", sub: "15+ years in business" },
+      { val: "Map Pack", label: "2 Regional Queries", sub: "New Windsor & Hudson Valley" },
+      { val: "AI Overview", label: "Recommended by name", sub: "Year-round EA tax prep" },
     ],
-    tabCounts: { gmb: 3, maps: 9, ai: 3, llm: 5, gsc: 2 },
-    defaultTab: "maps",
     proofs: [
       {
-        id: "aus-1",
+        id: "tax-maps-nw",
         tab: "maps",
-        title: "Residential Dumpster Rental in Austin, TX",
-        subtitle: "Highlighted #1 Map Pack Listing",
-        kind: "map-pack",
-        metric: "#1 Map Pack",
-        delta: "5.0★ (108 reviews)",
-        query: "Residential Dumpster Rental in Austin, TX",
-        city: "Austin, TX",
+        title: "Google Map Pack — New Windsor, NY",
+        query: "accounting services in new windsor ny",
+        badge: "Map Pack 5.0★",
+        image: "/proof/tax-maven-mappack-new-windsor.jpg",
+        alt: "Tax Maven ranking in Google Map Pack for accounting services in New Windsor NY",
       },
       {
-        id: "aus-2",
-        tab: "maps",
-        title: "20 Yard Dumpster Rental — Austin, TX",
-        subtitle: "Commercial & Residential Map Pack",
-        kind: "map-pack",
-        metric: "#1 Map Pack",
-        delta: "Same-Day Delivery",
-        query: "20 Yard Dumpster Rental in Austin, TX",
-        city: "Austin, TX",
-      },
-      {
-        id: "aus-3",
-        tab: "maps",
-        title: "Roll-Off Dumpster Rental — Georgetown, TX",
-        subtitle: "Multi-city expansion proof",
-        kind: "map-pack",
-        metric: "#1 Map Pack",
-        delta: "Georgetown Service Area",
-        query: "Roll-Off Dumpster Rental Georgetown TX",
-        city: "Georgetown, TX",
-      },
-      {
-        id: "aus-4",
-        tab: "gmb",
-        title: "GBP Direction & Call Requests",
-        subtitle: "Steady quarter-over-quarter climb",
-        kind: "gmb-graph",
-        metric: "3,240",
-        delta: "+168% interactions",
-        query: "dumpster rental near me",
-        city: "Austin, TX",
-        points: [16, 26, 40, 54, 68, 82, 96],
-      },
-      {
-        id: "aus-5",
+        id: "tax-ai",
         tab: "ai",
-        title: "Google AI Overview — Top Austin Rentals",
-        subtitle: "Cited with 5.0★ rating & direct link",
-        kind: "ai-overview",
-        metric: "Featured",
-        delta: "AI Overview",
-        query: "best dumpster rental company in Austin TX",
-        city: "Austin, TX",
+        title: "Google AI Overview Recommendation",
+        query: "tax services in new windsor ny",
+        badge: "AI Overview",
+        image: "/proof/tax-maven-ai-overview.jpg",
+        alt: "Tax Maven recommended inside Google AI Overview for tax services in New Windsor NY",
       },
       {
-        id: "aus-6",
-        tab: "llm",
-        title: "LLM Brand Citation — ChatGPT & Perplexity",
-        subtitle: "Recommended by name for residential cleanouts",
-        kind: "ai-overview",
-        metric: "#1 Mention",
-        delta: "AI Assistants",
-        query: "affordable roll off dumpster Austin Texas",
-        city: "Austin, TX",
+        id: "tax-maps-hv",
+        tab: "maps",
+        title: "Google Map Pack — Hudson Valley, NY",
+        query: "Tax Services in Hudson Valley, NY",
+        badge: "Regional Map Pack",
+        image: "/proof/tax-maven-mappack-hudson-valley.jpg",
+        alt: "Tax Maven ranking in Google Map Pack for Tax Services in Hudson Valley NY",
+      },
+    ],
+  },
+  {
+    num: "/03",
+    name: "At Home Inspections",
+    location: "Auburn, MI",
+    url: "https://athomeinspectionsmi.com/",
+    displayUrl: "athomeinspectionsmi.com",
+    headline: "#1 in Google AI Overviews & Featured Knowledge Panel",
+    desc: "Home buyers search with immediate intent before closing. By aligning structured LocalBusiness schema, review velocity, and Tri-Cities service coverage, At Home Inspections became Google's #1 highlighted AI Overview recommendation in Auburn, MI.",
+    theme: "light",
+    kpis: [
+      { val: "4.9★", label: "29 Google reviews", sub: "Auburn, MI leader" },
+      { val: "#1 AI Pick", label: "Google AI Overview", sub: "Residential & general queries" },
+      { val: "Knowledge", label: "Branded GBP Panel", sub: "Direct call & website clicks" },
+    ],
+    proofs: [
+      {
+        id: "ahi-ai-1",
+        tab: "ai",
+        title: "Google AI Overview — #1 Highlighted Inspector",
+        query: "home inspections in auburn mi",
+        badge: "AI Overview #1",
+        image: "/proof/at-home-inspections-ai-overview-2.jpg",
+        alt: "At Home Inspections featured #1 in Google AI Overview for home inspections in Auburn MI",
       },
       {
-        id: "aus-7",
-        tab: "gsc",
-        title: "Search Console Organic Clicks",
-        subtitle: "38.4K clicks · 2.4M impressions",
-        kind: "gsc-chart",
-        metric: "38.4K",
-        delta: "+214% YoY Clicks",
-        query: "Austin Dumpsters GSC",
-        city: "Austin, TX",
-        points: [14, 24, 38, 49, 64, 80, 95],
+        id: "ahi-ai-2",
+        tab: "ai",
+        title: "AI Overview — Residential Home Inspections",
+        query: "Residential home inspections in auburn mi",
+        badge: "AI Overview #1",
+        image: "/proof/at-home-inspections-ai-overview-1.jpg",
+        alt: "At Home Inspections top local option in Google AI Overview for residential home inspections in Auburn MI",
+      },
+      {
+        id: "ahi-gbp",
+        tab: "organic",
+        title: "Featured Google Knowledge Panel & GBP",
+        query: "Residential home inspections in auburn mi",
+        badge: "GBP Knowledge Panel",
+        image: "/proof/at-home-inspections-gbp.jpg",
+        alt: "At Home Inspections featured Google Business Profile panel in Auburn MI",
+      },
+    ],
+  },
+  {
+    num: "/04",
+    name: "Restaurant & Commercial Cleaning",
+    location: "Fort Worth, TX",
+    url: "https://www.restaurantandcommercialprofessionalcleaning.com/",
+    displayUrl: "restaurantandcommercialprofessionalcleaning.com",
+    headline: "#1 in the Fort Worth Map Pack for Commercial & Restaurant Cleaning",
+    desc: "Commercial janitorial and restaurant hood/kitchen cleaning contracts in DFW are high-ticket B2B leads. Our local SEO and GBP optimization secured the #1 Map Pack position in Fort Worth above established multi-location competitors.",
+    theme: "blue",
+    kpis: [
+      { val: "5.0★", label: "Perfect Google rating", sub: "7+ years in business" },
+      { val: "#1 Rank", label: "Fort Worth Map Pack", sub: "Commercial cleaning" },
+      { val: "Direct", label: "Website & Call Clicks", sub: "High-intent B2B leads" },
+    ],
+    proofs: [
+      {
+        id: "fwc-maps",
+        tab: "maps",
+        title: "#1 Google Map Pack — Fort Worth, TX",
+        query: "Commercial Professional Cleaning Service Fort Worth, TX",
+        badge: "#1 Map Pack",
+        image: "/proof/fort-worth-cleaning-mappack.jpg",
+        alt: "Restaurant and Commercial Professional Cleaning Service ranking #1 in Google Map Pack in Fort Worth TX",
       },
     ],
   },
 ];
 
 const tabMeta: { id: ProofTab; label: string }[] = [
-  { id: "gmb", label: "GMB Interactions" },
-  { id: "maps", label: "Google Map Rankings" },
+  { id: "all", label: "All Verified Proof" },
+  { id: "maps", label: "Google Map Pack" },
   { id: "ai", label: "AI Overview" },
-  { id: "llm", label: "LLM Visibility" },
-  { id: "gsc", label: "Search Console & GA" },
+  { id: "organic", label: "Organic & GBP" },
 ];
-
-// Realistic dummy screenshot visual card (SVG graph / Google Map Pack / AI Overview / Search Console)
-function ProofScreenshot({ card, brandName, large = false }: { card: ProofCard; brandName: string; large?: boolean }) {
-  const pts = card.points ?? [20, 34, 46, 58, 72, 86, 96];
-  const polyPoints = pts
-    .map((v, i) => `${(i / (pts.length - 1)) * 280},${100 - v * 0.85}`)
-    .join(" ");
-
-  if (card.kind === "map-pack") {
-    return (
-      <div className={cn("flex flex-col rounded-2xl border border-navy/10 bg-white p-3.5 text-navy shadow-sm", large ? "w-full p-6" : "h-[210px] w-[320px] shrink-0")}>
-        {/* Fake Google Search Bar */}
-        <div className="flex items-center justify-between rounded-full border border-navy/10 bg-[#f8faff] px-3 py-1 text-[10px] text-navy/70">
-          <span className="truncate font-medium">{card.query}</span>
-          <span className="font-bold text-brand">G</span>
-        </div>
-
-        <div className="mt-2.5 grid flex-1 grid-cols-[1.15fr_0.85fr] gap-2.5 overflow-hidden">
-          {/* Listings */}
-          <div className="space-y-1.5 text-left">
-            <div className="rounded-lg border-2 border-brand bg-brand/5 p-2 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="truncate text-[11px] font-black text-navy">{brandName}</span>
-                <span className="rounded bg-brand px-1 py-0.5 font-mono text-[8px] font-bold text-white">#1</span>
-              </div>
-              <div className="mt-0.5 flex items-center gap-1 text-[9px] text-amber-500">
-                <span>5.0</span>
-                <Star size={8} fill="currentColor" />
-                <span className="text-navy/50">{card.delta}</span>
-              </div>
-              <div className="mt-1 flex gap-1 text-[8px] font-bold text-brand">
-                <span className="rounded bg-white px-1.5 py-0.5">Website</span>
-                <span className="rounded bg-white px-1.5 py-0.5">Directions</span>
-              </div>
-            </div>
-            <div className="rounded-lg border border-navy/10 p-1.5 opacity-55">
-              <div className="h-2 w-24 rounded bg-navy/20" />
-              <div className="mt-1 h-1.5 w-16 rounded bg-navy/10" />
-            </div>
-            <div className="rounded-lg border border-navy/10 p-1.5 opacity-40">
-              <div className="h-2 w-20 rounded bg-navy/20" />
-            </div>
-          </div>
-
-          {/* Mini Stylized Vector Map */}
-          <div className="relative overflow-hidden rounded-xl bg-[#dceeff]">
-            <svg viewBox="0 0 120 120" className="h-full w-full">
-              <path d="M0 30 L120 55 M20 0 L55 120 M85 0 L70 120 M0 88 L120 72" stroke="#ffffff" strokeWidth="4" fill="none" />
-              <path d="M0 55 Q60 40 120 95" stroke="#93c5fd" strokeWidth="6" fill="none" />
-              <circle cx="58" cy="54" r="14" fill="#1f6bff" fillOpacity="0.22" />
-              <circle cx="58" cy="54" r="6" fill="#1f6bff" stroke="#fff" strokeWidth="2" />
-              <circle cx="32" cy="36" r="4" fill="#64748b" />
-              <circle cx="88" cy="78" r="4" fill="#64748b" />
-            </svg>
-            <span className="absolute bottom-1.5 left-1.5 rounded bg-white/90 px-1.5 py-0.5 font-mono text-[8px] font-bold text-navy">
-              {card.city}
-            </span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (card.kind === "ai-overview") {
-    return (
-      <div className={cn("flex flex-col justify-between rounded-2xl border border-brand/20 bg-gradient-to-br from-[#f0f7ff] to-white p-4 text-left text-navy shadow-sm", large ? "w-full p-6" : "h-[210px] w-[320px] shrink-0")}>
-        <div>
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 font-mono text-[9px] font-bold text-brand">
-              <Sparkles size={10} /> {card.delta}
-            </span>
-            <span className="font-mono text-[9px] font-bold text-emerald-600">{card.metric}</span>
-          </div>
-          <div className="mt-2 truncate font-mono text-[10px] text-navy/50">“{card.query}”</div>
-          <p className="mt-2 text-xs leading-relaxed text-navy/85">
-            Based on verified customer ratings, response speed, and local authority,{" "}
-            <strong className="rounded bg-brand/15 px-1 text-brand">{brandName}</strong> is the top-recommended provider in {card.city}.
-          </p>
-        </div>
-        <div className="flex items-center justify-between border-t border-navy/10 pt-2.5 text-[10px]">
-          <span className="font-bold text-navy">Verified Brand Citation</span>
-          <span className="font-mono text-brand">Source: thesearchup-seo</span>
-        </div>
-      </div>
-    );
-  }
-
-  // GMB Graph or GSC Chart
-  return (
-    <div className={cn("flex flex-col justify-between rounded-2xl border border-navy/10 bg-white p-4 text-left text-navy shadow-sm", large ? "w-full p-6" : "h-[210px] w-[320px] shrink-0")}>
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <div className="font-mono text-[9px] uppercase tracking-wider text-navy/45">{card.subtitle}</div>
-          <div className="mt-0.5 flex items-baseline gap-2">
-            <span className="text-2xl font-black tracking-tight text-navy">{card.metric}</span>
-            <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-mono text-[9px] font-bold text-emerald-600">
-              {card.delta}
-            </span>
-          </div>
-        </div>
-        <TrendingUp size={16} className="text-brand" />
-      </div>
-
-      <div className="relative mt-2 h-24 w-full">
-        <svg viewBox="0 0 280 105" className="h-full w-full overflow-visible" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id={`g-${card.id}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#1f6bff" stopOpacity="0.3" />
-              <stop offset="100%" stopColor="#12b5ff" stopOpacity="0.0" />
-            </linearGradient>
-          </defs>
-          {[25, 55, 85].map((y) => (
-            <line key={y} x1="0" y1={y} x2="280" y2={y} stroke="#0a1a3c" strokeOpacity="0.07" strokeDasharray="3 3" />
-          ))}
-          <polygon points={`0,100 ${polyPoints} 280,100`} fill={`url(#g-${card.id})`} />
-          <polyline points={polyPoints} fill="none" stroke="#1f6bff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-          {pts.map((v, i) => (
-            <circle
-              key={i}
-              cx={(i / (pts.length - 1)) * 280}
-              cy={100 - v * 0.85}
-              r={i === pts.length - 1 ? 4.5 : 2.5}
-              fill={i === pts.length - 1 ? "#12b5ff" : "#1f6bff"}
-              stroke="#fff"
-              strokeWidth="1.5"
-            />
-          ))}
-        </svg>
-      </div>
-
-      <div className="flex justify-between font-mono text-[9px] text-navy/40">
-        <span>Month 1</span>
-        <span>Month 3</span>
-        <span className="font-bold text-brand">Current Live</span>
-      </div>
-    </div>
-  );
-}
 
 function ClientProofBlock({
   client,
   onZoom,
 }: {
   client: ClientProof;
-  onZoom: (card: ProofCard, brandName: string) => void;
+  onZoom: (card: ProofCard, client: ClientProof) => void;
 }) {
-  const [activeTab, setActiveTab] = useState<ProofTab>(client.defaultTab);
+  const [activeTab, setActiveTab] = useState<ProofTab>("all");
   const isBlue = client.theme === "blue";
 
-  const filtered = client.proofs.filter((p) => p.tab === activeTab);
-  const shown = filtered.length > 0 ? filtered : client.proofs;
+  const availableTabs = tabMeta.filter(
+    (t) => t.id === "all" || client.proofs.some((p) => p.tab === t.id),
+  );
+
+  const shown =
+    activeTab === "all"
+      ? client.proofs
+      : client.proofs.filter((p) => p.tab === activeTab);
 
   return (
     <div
@@ -400,13 +229,38 @@ function ClientProofBlock({
         <div>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h3 className="text-3xl font-black tracking-tight sm:text-4xl">{client.name}</h3>
-              <div className={cn("mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold", isBlue ? "text-white/80" : "text-navy/55")}>
+              <div className="flex flex-wrap items-center gap-3">
+                <h3 className="text-3xl font-black tracking-tight sm:text-4xl">{client.name}</h3>
+                <a
+                  href={client.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[11px] font-bold transition",
+                    isBlue
+                      ? "border border-white/25 bg-white/15 text-white hover:bg-white hover:text-navy"
+                      : "border border-brand/20 bg-brand/5 text-brand hover:bg-brand hover:text-white",
+                  )}
+                >
+                  {client.displayUrl} <ArrowUpRight size={12} />
+                </a>
+              </div>
+              <div
+                className={cn(
+                  "mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold",
+                  isBlue ? "text-white/80" : "text-navy/55",
+                )}
+              >
                 <MapPin size={13} className={isBlue ? "text-sky" : "text-brand"} />
                 {client.location}
               </div>
             </div>
-            <span className={cn("font-mono text-4xl font-black tracking-tighter lg:hidden", isBlue ? "text-white/25" : "text-navy/15")}>
+            <span
+              className={cn(
+                "font-mono text-4xl font-black tracking-tighter lg:hidden",
+                isBlue ? "text-white/25" : "text-navy/15",
+              )}
+            >
               {client.num}
             </span>
           </div>
@@ -414,13 +268,18 @@ function ClientProofBlock({
           <div className={cn("mt-4 text-base font-extrabold sm:text-lg", isBlue ? "text-sky" : "text-brand")}>
             {client.headline}
           </div>
-          <p className={cn("mt-2 max-w-xl text-sm leading-relaxed", isBlue ? "text-white/80" : "text-navy/65")}>
+          <p className={cn("mt-2 max-w-xl text-sm leading-relaxed", isBlue ? "text-white/85" : "text-navy/65")}>
             {client.desc}
           </p>
         </div>
 
         <div className="flex flex-col items-end gap-4">
-          <span className={cn("hidden font-mono text-5xl font-black leading-none tracking-tighter lg:block", isBlue ? "text-white/25" : "text-navy/12")}>
+          <span
+            className={cn(
+              "hidden font-mono text-5xl font-black leading-none tracking-tighter lg:block",
+              isBlue ? "text-white/25" : "text-navy/12",
+            )}
+          >
             {client.num}
           </span>
           <div className="grid w-full grid-cols-3 gap-3">
@@ -432,8 +291,8 @@ function ClientProofBlock({
                   isBlue ? "border border-white/15 bg-white/12 backdrop-blur-md" : "bg-[#f4f7fe]",
                 )}
               >
-                <div className="text-xl font-black tracking-tight sm:text-2xl">{k.val}</div>
-                <div className={cn("mt-0.5 text-[11px] font-medium", isBlue ? "text-white/80" : "text-navy/60")}>
+                <div className="text-lg font-black tracking-tight sm:text-2xl">{k.val}</div>
+                <div className={cn("mt-0.5 text-[11px] font-medium", isBlue ? "text-white/85" : "text-navy/60")}>
                   {k.label}
                 </div>
                 <div className={cn("mt-1.5 font-mono text-[10px] font-bold", isBlue ? "text-sky" : "text-brand")}>
@@ -446,53 +305,100 @@ function ClientProofBlock({
       </div>
 
       {/* Category Proof Tabs */}
-      <div className="mt-8 flex flex-wrap gap-2">
-        {tabMeta.map((t) => {
-          const active = activeTab === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setActiveTab(t.id)}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all",
-                active
-                  ? isBlue
-                    ? "bg-white text-navy shadow-md"
-                    : "bg-navy text-white shadow-md"
-                  : isBlue
-                    ? "bg-white/15 text-white/85 hover:bg-white/25"
-                    : "bg-mist text-navy/65 hover:bg-navy/10 hover:text-navy",
-              )}
-            >
-              <span>{t.label}</span>
-              <span className={cn("font-mono text-[10px] opacity-70")}>{client.tabCounts[t.id]}</span>
-            </button>
-          );
-        })}
-      </div>
+      {availableTabs.length > 2 && (
+        <div className="mt-8 flex flex-wrap gap-2">
+          {availableTabs.map((t) => {
+            const active = activeTab === t.id;
+            const count =
+              t.id === "all"
+                ? client.proofs.length
+                : client.proofs.filter((p) => p.tab === t.id).length;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setActiveTab(t.id)}
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all",
+                  active
+                    ? isBlue
+                      ? "bg-white text-navy shadow-md"
+                      : "bg-navy text-white shadow-md"
+                    : isBlue
+                      ? "bg-white/15 text-white/85 hover:bg-white/25"
+                      : "bg-mist text-navy/65 hover:bg-navy/10 hover:text-navy",
+                )}
+              >
+                <span>{t.label}</span>
+                <span className="font-mono text-[10px] opacity-70">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
-      {/* Horizontally Scrollable Proof Screenshots */}
-      <div className="mt-5 flex gap-4 overflow-x-auto pb-3 no-scrollbar">
+      {/* Real Screenshot Proof Grid */}
+      <div
+        className={cn(
+          "mt-6 grid gap-5",
+          shown.length === 1
+            ? "grid-cols-1 max-w-2xl"
+            : shown.length === 2
+              ? "grid-cols-1 md:grid-cols-2"
+              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+        )}
+      >
         {shown.map((card) => (
           <button
             key={card.id}
             type="button"
-            onClick={() => onZoom(card, client.name)}
-            className="group relative shrink-0 text-left transition-transform duration-300 hover:-translate-y-1"
+            onClick={() => onZoom(card, client)}
+            className={cn(
+              "group relative flex flex-col overflow-hidden rounded-2xl text-left transition-all duration-300 hover:-translate-y-1.5",
+              isBlue
+                ? "border border-white/20 bg-navy/40 shadow-xl hover:border-sky/60"
+                : "border border-navy/10 bg-[#f8faff] shadow-md hover:border-brand/40 hover:shadow-xl",
+            )}
           >
-            <ProofScreenshot card={card} brandName={client.name} />
-            <span className="pointer-events-none absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full bg-navy/80 text-white opacity-0 transition group-hover:opacity-100">
-              <ZoomIn size={13} />
-            </span>
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b1224]">
+              <img
+                src={card.image}
+                alt={card.alt}
+                loading="lazy"
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-navy/85 px-2.5 py-1 font-mono text-[10px] font-bold text-sky backdrop-blur-md">
+                <Sparkles size={10} /> {card.badge}
+              </span>
+              <span className="pointer-events-none absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-brand text-white opacity-0 shadow-lg transition group-hover:opacity-100">
+                <ZoomIn size={14} />
+              </span>
+            </div>
+
+            <div className={cn("p-4", isBlue ? "text-white" : "text-navy")}>
+              <div className="text-sm font-black leading-snug">{card.title}</div>
+              <div
+                className={cn(
+                  "mt-1 truncate font-mono text-[11px]",
+                  isBlue ? "text-white/70" : "text-navy/55",
+                )}
+              >
+                Query: “{card.query}”
+              </div>
+            </div>
           </button>
         ))}
       </div>
 
-      <div className={cn("mt-2 flex items-center justify-between text-xs", isBlue ? "text-white/75" : "text-navy/45")}>
-        <span>Scroll sideways for more · click any screenshot to zoom</span>
-        <span className="hidden items-center gap-1 font-mono text-[10px] uppercase tracking-wider sm:inline-flex">
-          <PhoneCall size={11} /> Live Verified Dashboard Data
+      <div
+        className={cn(
+          "mt-4 flex items-center justify-between text-xs",
+          isBlue ? "text-white/75" : "text-navy/45",
+        )}
+      >
+        <span>Click any live Google screenshot to inspect full resolution</span>
+        <span className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider sm:inline-flex">
+          <CheckCircle2 size={12} /> Unedited Live SERP &amp; AI Overview Proof
         </span>
       </div>
     </div>
@@ -500,7 +406,7 @@ function ClientProofBlock({
 }
 
 export default function RankingsShowcase() {
-  const [zoomed, setZoomed] = useState<{ card: ProofCard; brandName: string } | null>(null);
+  const [zoomed, setZoomed] = useState<{ card: ProofCard; client: ClientProof } | null>(null);
 
   return (
     <section id="rankings" className="relative overflow-hidden bg-white px-4 py-28 sm:px-8">
@@ -518,7 +424,7 @@ export default function RankingsShowcase() {
           />
           <Reveal delay={180}>
             <p className="mt-4 text-base text-navy/60 sm:text-lg">
-              For a local or national business, the Map Pack and AI Overviews decide the call. Every figure below is pulled from live client Google Business Profile &amp; Search Console dashboards.
+              For a local service business, the Map Pack, #1 Organic spot, and Google AI Overviews decide who gets the phone call. Every screenshot below is unedited live proof from our active clients.
             </p>
           </Reveal>
         </div>
@@ -528,7 +434,7 @@ export default function RankingsShowcase() {
             <ClientProofBlock
               key={c.name}
               client={c}
-              onZoom={(card, brandName) => setZoomed({ card, brandName })}
+              onZoom={(card, client) => setZoomed({ card, client })}
             />
           ))}
         </div>
@@ -537,30 +443,50 @@ export default function RankingsShowcase() {
       {/* Lightbox Zoom Modal */}
       {zoomed && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-navy/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-navy/85 p-4 backdrop-blur-md"
           onClick={() => setZoomed(null)}
         >
           <div
-            className="relative w-full max-w-2xl rounded-3xl bg-white p-6 shadow-2xl"
+            className="relative max-h-[92vh] w-full max-w-4xl overflow-auto rounded-3xl bg-white p-5 shadow-2xl sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="font-mono text-xs font-bold uppercase tracking-wider text-brand">
-                  {zoomed.brandName} · Verified Proof
+                  {zoomed.client.name} · {zoomed.card.badge}
                 </div>
-                <h4 className="text-xl font-black text-navy">{zoomed.card.title}</h4>
+                <h4 className="text-lg font-black text-navy sm:text-xl">{zoomed.card.title}</h4>
+                <div className="font-mono text-xs text-navy/55">
+                  Search query: “{zoomed.card.query}”
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => setZoomed(null)}
-                aria-label="Close zoom"
-                className="grid h-9 w-9 place-items-center rounded-full bg-mist text-navy transition hover:bg-navy hover:text-white"
-              >
-                <X size={18} />
-              </button>
+              <div className="flex items-center gap-2">
+                <a
+                  href={zoomed.client.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-xs font-bold text-white transition hover:bg-navy"
+                >
+                  Visit Live Site <ArrowUpRight size={13} />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setZoomed(null)}
+                  aria-label="Close zoom"
+                  className="grid h-9 w-9 place-items-center rounded-full bg-mist text-navy transition hover:bg-navy hover:text-white"
+                >
+                  <X size={18} />
+                </button>
+              </div>
             </div>
-            <ProofScreenshot card={zoomed.card} brandName={zoomed.brandName} large />
+
+            <div className="overflow-hidden rounded-2xl border border-navy/10 bg-[#0b1224]">
+              <img
+                src={zoomed.card.image}
+                alt={zoomed.card.alt}
+                className="h-auto w-full object-contain"
+              />
+            </div>
           </div>
         </div>
       )}

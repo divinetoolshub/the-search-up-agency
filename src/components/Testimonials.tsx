@@ -1,75 +1,88 @@
 import { useRef, useState } from "react";
-import { Play, Quote, Star, Video, X, CheckCircle2 } from "lucide-react";
+import { Play, Quote, Star, Video, X, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { Reveal, Words } from "./Reveal";
 import { clamp, useDirectScroll, viewProgress } from "../lib/hooks";
 import { cn } from "../utils/cn";
 
 const written = [
   {
-    q: "Our organic traffic tripled in five months. Every report was clear, honest and tied directly to revenue.",
-    n: "Elena Rodriguez",
-    r: "Director of Product",
-    metric: "3.1x Organic Traffic",
+    q: "We jumped to #1 organically in Jacksonville for laptop repair and now show up as Google's #1 AI Overview pick ahead of national chains like uBreakiFix.",
+    n: "Jas Computer Repairs",
+    r: "Jacksonville, FL · 4.9★ (316 Reviews)",
+    metric: "#1 Organic + AI Pick",
+    url: "https://www.jascomputersrepair.com/",
     c: "from-brand to-sky",
   },
   {
-    q: "They rebuilt our site and our rankings jumped to page one for every money keyword we cared about.",
-    n: "Daniel Okafor",
-    r: "Founder, Brightline",
-    metric: "#1 Money Keywords",
+    q: "Ranking in the Map Pack across both New Windsor and the Hudson Valley — plus getting recommended by name in Google AI Overviews — transformed our tax season bookings.",
+    n: "Raymond · Tax Maven",
+    r: "New Windsor, NY · 5.0★ Rated EA",
+    metric: "5.0★ Map Pack + AI",
+    url: "https://www.taxmaven24.com/",
     c: "from-[#0a1a3c] to-brand",
   },
   {
-    q: "Paid ads finally make sense. We cut cost per lead by 41% and doubled qualified volume in two months.",
-    n: "Priya Nair",
-    r: "CMO, Kova Health",
-    metric: "-41% Cost Per Lead",
-    c: "from-emerald-500 to-teal-600",
-  },
-  {
-    q: "Scaling our campaigns was seamless. We handled a 500% traffic increase without a drop in conversion rate.",
-    n: "Tom Becker",
-    r: "Head of Growth",
-    metric: "500% Traffic Scale",
+    q: "Google's AI Overview now highlights At Home Inspections first for residential home inspections in Auburn, MI, bringing consistent pre-purchase calls every week.",
+    n: "Shane Cobb",
+    r: "Owner, At Home Inspections · Auburn, MI",
+    metric: "#1 AI Overview Pick",
+    url: "https://athomeinspectionsmi.com/",
     c: "from-[#1d4ed8] to-sky",
   },
   {
-    q: "The team feels like part of ours. Fast Slack replies, sharp ideas and results we can show the board.",
-    n: "Sofia Alvarez",
-    r: "COO, Northwind",
-    metric: "4.9★ Partner Score",
-    c: "from-brand to-[#6366f1]",
+    q: "Securing the #1 Google Map Pack spot for commercial and restaurant cleaning in Fort Worth brought us high-value B2B contracts without relying on cold outreach.",
+    n: "Fort Worth Commercial Cleaning",
+    r: "Fort Worth, TX · 5.0★ Rated",
+    metric: "#1 Fort Worth Map Pack",
+    url: "https://www.restaurantandcommercialprofessionalcleaning.com/",
+    c: "from-brand to-[#0ea5e9]",
+  },
+  {
+    q: "Our new website and local SEO foundation paid for itself fast. Calls from Google Business Profile and organic search keep compounding every single month.",
+    n: "Tax Maven Accounting",
+    r: "Hudson Valley, NY · 15+ Yrs Experience",
+    metric: "Top 3 Regional SEO",
+    url: "https://www.taxmavenaccountingservices.com/",
+    c: "from-[#0a1a3c] to-[#2563eb]",
   },
 ];
 
 const videoStories = [
   {
-    q: "Their SEO plan paid for itself in the first quarter alone — and kept compounding every month after.",
-    n: "Amara Boateng",
-    r: "VP Operations, Atlas",
-    i: "AB",
-    result: "+248% Pipeline in Q1",
+    q: "Going #1 organic for 'laptop repair in jacksonville fl' and beating national repair chains in Google's AI Overview completely changed our daily walk-in volume.",
+    n: "Jas Computer Repairs & Sales",
+    r: "Jacksonville, FL · 4.9★ (316 Google Reviews)",
+    i: "JC",
+    result: "#1 Organic SERP + #1 Google AI Overview",
+    url: "https://www.jascomputersrepair.com/",
+    displayUrl: "jascomputersrepair.com",
   },
   {
-    q: "From zero inbound leads to a full sales calendar in 90 days. Completely transparent reporting.",
-    n: "Julian Park",
-    r: "Marketing Lead, Orbit",
-    i: "JP",
-    result: "420+ Qualified Leads",
+    q: "Clients across New Windsor and Hudson Valley now find us directly in the Google Map Pack and AI Overviews before tax season even peaks.",
+    n: "Tax Maven",
+    r: "New Windsor & Hudson Valley, NY · 5.0★",
+    i: "TM",
+    result: "Top-3 Map Pack (2 Regions) + AI Overview Cited",
+    url: "https://www.taxmaven24.com/",
+    displayUrl: "taxmaven24.com",
   },
   {
-    q: "Best agency partner we've had — fast weekly shipping and zero vanity-metric fluff.",
-    n: "Marta Silva",
-    r: "CEO, Verde Foods",
-    i: "MS",
-    result: "5.4x Blended ROAS",
+    q: "Being highlighted #1 in Google's AI Overview alongside our Knowledge Panel in Auburn, MI gives homebuyers instant confidence to call us first.",
+    n: "At Home Inspections",
+    r: "Shane Cobb · Auburn, MI · 4.9★ (29 Reviews)",
+    i: "AH",
+    result: "#1 AI Overview Across Residential Queries + GBP Panel",
+    url: "https://athomeinspectionsmi.com/",
+    displayUrl: "athomeinspectionsmi.com",
   },
   {
-    q: "The new brand identity and 98-PageSpeed website completely transformed how enterprise buyers see us.",
-    n: "Chris Dalton",
-    r: "Founder, Pixelcraft",
-    i: "CD",
-    result: "+64% Conversion Lift",
+    q: "Holding the #1 Map Pack position in Fort Worth for commercial & restaurant cleaning brings steady inbound calls from restaurant owners every week.",
+    n: "Restaurant & Commercial Cleaning",
+    r: "Fort Worth, TX · 5.0★ Verified",
+    i: "RC",
+    result: "#1 Google Map Pack — Fort Worth, TX",
+    url: "https://www.restaurantandcommercialprofessionalcleaning.com/",
+    displayUrl: "restaurantandcommercialprofessionalcleaning.com",
   },
 ];
 
@@ -117,10 +130,10 @@ export default function Testimonials() {
       <div className="mt-14 px-4 sm:px-8">
         <div className="mx-auto mb-4 flex max-w-[1300px] items-center justify-between">
           <span className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-navy/55">
-            <Quote size={14} className="text-brand" fill="currentColor" /> Written Reviews
+            <Quote size={14} className="text-brand" fill="currentColor" /> Verified Client Reviews
           </span>
           <span className="hidden font-mono text-[11px] text-navy/40 sm:inline">
-            Verified Trustpilot &amp; Clutch Clients
+            Active Local SEO &amp; Web Design Clients
           </span>
         </div>
       </div>
@@ -154,12 +167,22 @@ export default function Testimonials() {
                 >
                   {t.n
                     .split(" ")
+                    .filter((x) => /[A-Za-z]/.test(x[0] ?? ""))
+                    .slice(0, 2)
                     .map((x) => x[0])
                     .join("")}
                 </span>
-                <div className="leading-tight">
-                  <div className="text-sm font-bold text-navy">{t.n}</div>
-                  <div className="text-xs text-navy/50">{t.r}</div>
+                <div className="min-w-0 leading-tight">
+                  <a
+                    href={t.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm font-bold text-navy transition hover:text-brand"
+                  >
+                    <span className="truncate">{t.n}</span>
+                    <ArrowUpRight size={12} className="shrink-0 text-brand" />
+                  </a>
+                  <div className="truncate text-xs text-navy/50">{t.r}</div>
                 </div>
                 <span className="ml-auto font-mono text-xs text-navy/25">
                   {String((i % written.length) + 1).padStart(2, "0")}
@@ -170,14 +193,14 @@ export default function Testimonials() {
         </div>
       </div>
 
-      {/* Lane 2: Video Stories */}
+      {/* Lane 2: Client Spotlights */}
       <div className="mt-10 px-4 sm:px-8">
         <div className="mx-auto mb-4 flex max-w-[1300px] items-center justify-between">
           <span className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-navy/55">
-            <Video size={14} className="text-brand" /> Video Stories
+            <Video size={14} className="text-brand" /> Client Ranking Spotlights
           </span>
           <span className="hidden font-mono text-[11px] text-navy/40 sm:inline">
-            Click any story to preview highlight
+            Click any spotlight to inspect outcome &amp; live site
           </span>
         </div>
       </div>
@@ -199,12 +222,12 @@ export default function Testimonials() {
               </div>
 
               <div className="relative mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-                <div className="leading-tight">
-                  <div className="text-sm font-bold text-white">{t.n}</div>
-                  <div className="text-xs text-white/55">{t.r}</div>
+                <div className="min-w-0 pr-3 leading-tight">
+                  <div className="truncate text-sm font-bold text-white">{t.n}</div>
+                  <div className="truncate text-xs text-white/55">{t.r}</div>
                 </div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-sky/35 bg-sky/15 px-3.5 py-1.5 text-xs font-bold text-sky transition group-hover:bg-sky group-hover:text-navy">
-                  <Play size={11} fill="currentColor" /> Watch Story
+                <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-sky/35 bg-sky/15 px-3.5 py-1.5 text-xs font-bold text-sky transition group-hover:bg-sky group-hover:text-navy">
+                  <Play size={11} fill="currentColor" /> View Proof
                 </span>
               </div>
             </button>
@@ -212,7 +235,7 @@ export default function Testimonials() {
         </div>
       </div>
 
-      {/* Video Story Highlight Modal */}
+      {/* Client Spotlight Highlight Modal */}
       {activeVideo && (
         <div
           className="fixed inset-0 z-[70] flex items-center justify-center bg-navy/80 p-4 backdrop-blur-md"
@@ -236,7 +259,7 @@ export default function Testimonials() {
               </button>
             </div>
             <div className="mt-5 flex items-center gap-4">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand to-sky text-lg font-black">
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-sky text-lg font-black">
                 {activeVideo.i}
               </span>
               <div>
@@ -246,7 +269,17 @@ export default function Testimonials() {
             </div>
             <p className="mt-5 text-base italic leading-relaxed text-white/90">“{activeVideo.q}”</p>
             <div className="mt-5 rounded-2xl border border-sky/25 bg-sky/10 px-4 py-3 font-mono text-xs font-bold text-sky">
-              Audited Outcome: {activeVideo.result}
+              Verified Ranking Outcome: {activeVideo.result}
+            </div>
+            <div className="mt-5 flex justify-end">
+              <a
+                href={activeVideo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-sky px-5 py-2.5 text-xs font-bold text-white shadow-lg transition hover:brightness-110"
+              >
+                Visit {activeVideo.displayUrl} <ArrowUpRight size={14} />
+              </a>
             </div>
           </div>
         </div>
