@@ -1,5 +1,15 @@
-import { useState } from "react";
-import { ArrowUpRight, PhoneCall, Headphones, CheckCircle2, Globe, ExternalLink } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  PhoneCall,
+  Headphones,
+  Globe,
+  ExternalLink,
+  Maximize2,
+  MousePointerClick,
+  X,
+  Loader2,
+} from "lucide-react";
 import { Reveal, Words } from "./Reveal";
 import { cn } from "../utils/cn";
 
@@ -13,11 +23,6 @@ interface BuiltSite {
   url: string;
   displayUrl: string;
   phone: string;
-  heroTitle: string;
-  heroSub: string;
-  heroBg: string;
-  stats: [string, string][];
-  features: string[];
   proofBadge: string;
 }
 
@@ -30,11 +35,6 @@ const builtSites: BuiltSite[] = [
     url: "https://www.jascomputersrepair.com/",
     displayUrl: "jascomputersrepair.com",
     phone: "(904) 405-5876",
-    heroTitle: "Fast 24–48 Hour Computer & Laptop Repairs in Jacksonville, FL",
-    heroSub: "Walk-in Dell, HP, Lenovo, ASUS, Acer & custom desktop repairs on Cassat Ave with a 90-day warranty.",
-    heroBg: "from-[#040c22] via-[#0d2864] to-[#1f6bff]",
-    stats: [["4.9★", "316 Reviews"], ["#1", "Google Organic"], ["10+ Yrs", "In Business"]],
-    features: ["HP & Dell Laptop Specialists", "Same-Day Diagnostics ($50)", "Ranked #1 in Google AI Overview"],
     proofBadge: "#1 Organic + AI Overview",
   },
   {
@@ -45,11 +45,6 @@ const builtSites: BuiltSite[] = [
     url: "https://www.taxmaven24.com/",
     displayUrl: "taxmaven24.com",
     phone: "(845) 210-9320",
-    heroTitle: "Year-Round Enrolled Agent Tax Prep & Accounting in Hudson Valley",
-    heroSub: "Virtual & local individual/business tax filing, bookkeeping, payroll, and IRS representation with 15+ years of expertise.",
-    heroBg: "from-[#081b3d] via-[#133b7a] to-[#0ea5e9]",
-    stats: [["5.0★", "Google Rating"], ["15+ Yrs", "EA Experience"], ["Top 3", "Map Pack NY"]],
-    features: ["Individual & Business Tax Filing", "Bookkeeping & Payroll Support", "Featured in Google AI Overview"],
     proofBadge: "5.0★ Map Pack + AI Pick",
   },
   {
@@ -60,11 +55,6 @@ const builtSites: BuiltSite[] = [
     url: "https://athomeinspectionsmi.com/",
     displayUrl: "athomeinspectionsmi.com",
     phone: "(989) 272-2674",
-    heroTitle: "Certified Residential Home Inspections in Auburn & Tri-Cities, MI",
-    heroSub: "Family-operated InterNACHI Certified inspections with radon testing, well/septic evaluations & same-day digital reports.",
-    heroBg: "from-[#06152f] via-[#0e3264] to-[#12b5ff]",
-    stats: [["4.9★", "29 Reviews"], ["#1 AI", "Google Pick"], ["Same-Day", "Digital Reports"]],
-    features: ["Pre-Purchase & Pre-Listing", "Radon, Water & Well Testing", "#1 Highlighted in AI Overview"],
     proofBadge: "#1 AI Overview + GBP Panel",
   },
   {
@@ -75,11 +65,6 @@ const builtSites: BuiltSite[] = [
     url: "https://www.restaurantandcommercialprofessionalcleaning.com/",
     displayUrl: "restaurantandcommercialprofessionalcleaning.com",
     phone: "(817) 231-9796",
-    heroTitle: "Commercial & Restaurant Deep Cleaning Services in Fort Worth, TX",
-    heroSub: "Health-inspection-ready kitchen degreasing, dining room sanitation, and commercial janitorial contracts across DFW.",
-    heroBg: "from-[#051029] via-[#102c66] to-[#2563eb]",
-    stats: [["5.0★", "Google Rating"], ["#1", "Map Pack TX"], ["7+ Yrs", "Serving DFW"]],
-    features: ["Restaurant Kitchen Deep Clean", "Commercial Janitorial Plans", "#1 Map Pack in Fort Worth, TX"],
     proofBadge: "#1 Fort Worth Map Pack",
   },
   {
@@ -90,11 +75,6 @@ const builtSites: BuiltSite[] = [
     url: "https://www.taxmavenaccountingservices.com/",
     displayUrl: "taxmavenaccountingservices.com",
     phone: "(845) 210-9320",
-    heroTitle: "Dedicated Accounting & Small Business Advisory in New Windsor, NY",
-    heroSub: "Conversion-focused local accounting portal built to capture high-intent bookkeeping, business formation, and tax advisory leads.",
-    heroBg: "from-[#0a1a3c] via-[#1d4ed8] to-[#38bdf8]",
-    stats: [["5.0★", "Verified Reviews"], ["24/7", "Client Portal"], ["Local #1", "New Windsor"]],
-    features: ["Small Business Bookkeeping", "Entity & LLC Formation", "Secure Online Document Upload"],
     proofBadge: "Regional SEO Expansion",
   },
 ];
@@ -105,9 +85,91 @@ const tabs: { id: SiteCategory; label: string; count: number }[] = [
   { id: "local", label: "Local Service Leaders", count: builtSites.filter((s) => s.category === "local").length },
 ];
 
+const DESKTOP_W = 1280;
+const FRAME_H = 340;
+
+function LiveSiteFrame({
+  site,
+  interactive,
+}: {
+  site: BuiltSite;
+  interactive: boolean;
+}) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.3);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const update = () => {
+      const w = el.clientWidth;
+      if (w > 0) setScale(w / DESKTOP_W);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const iframeHeight = interactive ? Math.ceil(FRAME_H / scale) : 2100;
+
+  return (
+    <div ref={wrapRef} className="relative h-[340px] w-full overflow-hidden bg-[#0a1428]">
+      {/* Loading Shimmer */}
+      {!loaded && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#07132c] via-[#0c214e] to-[#13387c] text-white/80">
+          <Loader2 size={22} className="animate-spin text-sky" />
+          <span className="font-mono text-[10px] uppercase tracking-widest text-sky/90">
+            Loading live site…
+          </span>
+          <span className="text-xs font-semibold text-white/60">{site.displayUrl}</span>
+        </div>
+      )}
+
+      {/* Scaled Live Desktop Website */}
+      <div
+        className={cn(
+          "origin-top-left transition-transform duration-[3200ms] ease-in-out",
+          !interactive && "group-hover:-translate-y-[26%]",
+        )}
+        style={{
+          width: DESKTOP_W,
+          height: iframeHeight,
+          transform: `scale(${scale})`,
+        }}
+      >
+        <iframe
+          src={site.url}
+          title={`${site.name} live website`}
+          loading="lazy"
+          onLoad={() => setLoaded(true)}
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+          referrerPolicy="no-referrer"
+          className={cn(
+            "h-full w-full border-0 bg-white transition-opacity duration-500",
+            loaded ? "opacity-100" : "opacity-0",
+            interactive ? "pointer-events-auto" : "pointer-events-none",
+          )}
+        />
+      </div>
+
+      {/* Subtle top-left live badge when not interacting */}
+      {!interactive && loaded && (
+        <div className="pointer-events-none absolute bottom-3 left-3 z-10 flex items-center gap-1.5 rounded-full bg-navy/85 px-3 py-1 font-mono text-[10px] font-bold text-white shadow-lg backdrop-blur-md">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+          LIVE · {site.proofBadge}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function WebsitesBuilt({ onNavigate }: { onNavigate?: (path: string) => void }) {
   const [activeTab, setActiveTab] = useState<SiteCategory>("all");
   const [callOverlayId, setCallOverlayId] = useState<string | null>(null);
+  const [interactiveId, setInteractiveId] = useState<string | null>(null);
+  const [fullscreenSite, setFullscreenSite] = useState<BuiltSite | null>(null);
 
   const visibleSites =
     activeTab === "all"
@@ -130,7 +192,7 @@ export default function WebsitesBuilt({ onNavigate }: { onNavigate?: (path: stri
           />
           <Reveal delay={160}>
             <p className="mt-3 text-base text-navy/60">
-              Hover any card to scroll through the layout. Click any client name or link to visit their live website directly.
+              Real live client websites embedded directly below. Hover to preview, click <strong className="text-navy">Interact</strong> to browse inside the card, or expand fullscreen.
             </p>
           </Reveal>
 
@@ -143,6 +205,7 @@ export default function WebsitesBuilt({ onNavigate }: { onNavigate?: (path: stri
                 onClick={() => {
                   setActiveTab(t.id);
                   setCallOverlayId(null);
+                  setInteractiveId(null);
                 }}
                 className={cn(
                   "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-all duration-300",
@@ -165,10 +228,11 @@ export default function WebsitesBuilt({ onNavigate }: { onNavigate?: (path: stri
           </div>
         </div>
 
-        {/* Client Website Preview Grid */}
+        {/* Client Live Website Preview Grid */}
         <div className="mt-14 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {visibleSites.map((site) => {
             const showCallCard = callOverlayId === site.id;
+            const isInteractive = interactiveId === site.id;
 
             return (
               <article
@@ -176,109 +240,66 @@ export default function WebsitesBuilt({ onNavigate }: { onNavigate?: (path: stri
                 className="group relative flex flex-col overflow-hidden rounded-[2rem] border border-navy/10 bg-white shadow-xl shadow-navy/5 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand/15"
               >
                 {/* Browser Address Bar */}
-                <div className="flex items-center justify-between border-b border-navy/8 bg-[#f1f5ff] px-4 py-2.5">
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-navy/20" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-navy/20" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-brand/50" />
+                <div className="flex items-center justify-between gap-2 border-b border-navy/8 bg-[#f1f5ff] px-3.5 py-2.5">
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-brand/40" />
                   </div>
                   <a
                     href={site.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mx-3 flex-1 truncate rounded-full bg-white px-3 py-0.5 text-center font-mono text-[10px] font-semibold text-navy/70 transition hover:text-brand"
+                    className="min-w-0 flex-1 truncate rounded-full bg-white px-3 py-0.5 text-center font-mono text-[10px] font-semibold text-navy/75 transition hover:text-brand"
                   >
                     {site.displayUrl}
                   </a>
-                  <a
-                    href={site.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${site.name} live website`}
-                    className="text-brand transition hover:text-navy"
-                  >
-                    <ExternalLink size={13} />
-                  </a>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setInteractiveId(isInteractive ? null : site.id)}
+                      title={isInteractive ? "Lock preview scroll" : "Interact with live site"}
+                      className={cn(
+                        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[9px] font-bold transition",
+                        isInteractive
+                          ? "bg-brand text-white"
+                          : "bg-white text-navy/70 hover:bg-brand/10 hover:text-brand",
+                      )}
+                    >
+                      <MousePointerClick size={10} />
+                      {isInteractive ? "Live" : "Interact"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFullscreenSite(site)}
+                      aria-label={`Fullscreen preview of ${site.name}`}
+                      title="Expand fullscreen"
+                      className="grid h-6 w-6 place-items-center rounded-full bg-white text-navy/70 transition hover:bg-brand hover:text-white"
+                    >
+                      <Maximize2 size={11} />
+                    </button>
+                    <a
+                      href={site.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${site.name} in new tab`}
+                      title="Open in new tab"
+                      className="grid h-6 w-6 place-items-center rounded-full bg-white text-brand transition hover:bg-navy hover:text-white"
+                    >
+                      <ExternalLink size={11} />
+                    </a>
+                  </div>
                 </div>
 
-                {/* Browser Frame Preview (auto-scrolls inner page on hover!) */}
-                <div className="relative h-[335px] overflow-hidden bg-mist">
-                  {/* Inner tall scrollable page mockup */}
-                  <div className="transition-transform duration-[2600ms] ease-in-out group-hover:-translate-y-[42%]">
-                    {/* Mini Navbar */}
-                    <div className="flex items-center justify-between border-b border-navy/5 bg-white px-4 py-2.5 text-[10px] font-bold text-navy">
-                      <span className="truncate pr-2">{site.name}</span>
-                      <div className="flex shrink-0 gap-2 text-navy/45">
-                        <span>Services</span>
-                        <span>Reviews</span>
-                        <span className="rounded-full bg-brand px-2 py-0.5 text-white">{site.phone}</span>
-                      </div>
-                    </div>
-
-                    {/* Mini Hero */}
-                    <div className={`bg-gradient-to-br ${site.heroBg} px-5 py-8 text-left text-white`}>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[9px] uppercase tracking-widest text-sky">
-                          {site.location}
-                        </span>
-                        <span className="rounded-full bg-white/15 px-2 py-0.5 font-mono text-[8px] font-bold text-white">
-                          {site.proofBadge}
-                        </span>
-                      </div>
-                      <h4 className="mt-2 text-base font-black leading-snug">{site.heroTitle}</h4>
-                      <p className="mt-2 text-[11px] leading-relaxed text-white/80">{site.heroSub}</p>
-                      <div className="mt-4 flex gap-2">
-                        <a
-                          href={site.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="rounded-full bg-sky px-3 py-1 text-[10px] font-bold text-navy"
-                        >
-                          Visit Live Site ↗
-                        </a>
-                        <span className="rounded-full border border-white/25 px-3 py-1 text-[10px] font-semibold">
-                          {site.phone}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Mini Feature Cards (revealed as you hover & scroll down) */}
-                    <div className="bg-white p-5 text-left">
-                      <div className="grid grid-cols-3 gap-2">
-                        {site.stats.map(([val, lbl]) => (
-                          <div key={lbl} className="rounded-xl bg-[#f4f7fe] p-2.5 text-center">
-                            <div className="text-sm font-black text-navy">{val}</div>
-                            <div className="text-[9px] text-navy/55">{lbl}</div>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-4 space-y-2">
-                        {site.features.map((f) => (
-                          <div
-                            key={f}
-                            className="flex items-center gap-2 rounded-lg border border-navy/8 p-2 text-[11px] font-semibold text-navy"
-                          >
-                            <CheckCircle2 size={13} className="shrink-0 text-brand" /> {f}
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-4 rounded-xl bg-navy p-3.5 text-white">
-                        <div className="text-[10px] font-bold text-sky">Built &amp; Ranked by The Search Up</div>
-                        <div className="mt-1 text-[11px] text-white/75">
-                          Live Local SEO · Map Pack &amp; Google AI Overview Verified
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                {/* Real Live Website Frame */}
+                <div className="relative">
+                  <LiveSiteFrame site={site} interactive={isInteractive} />
 
                   {/* Floating "REQUEST A CALL — Talk to this client" overlay card */}
                   {showCallCard && (
                     <div className="card-in absolute inset-x-4 bottom-4 z-20 rounded-2xl border border-white/15 bg-[#0a1226]/95 p-4 text-left text-white shadow-2xl backdrop-blur-xl">
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-sky">
-                          Request a Call
+                          Request a Call · {site.location}
                         </span>
                         <button
                           type="button"
@@ -290,7 +311,7 @@ export default function WebsitesBuilt({ onNavigate }: { onNavigate?: (path: stri
                       </div>
                       <h5 className="mt-1 text-base font-black">Talk to {site.name}</h5>
                       <p className="mt-1 text-xs text-white/65">
-                        Hear how the website and SEO work went — from our team, or visit their live site.
+                        Hear how the website and SEO campaign performed — from our team, or visit their live site directly.
                       </p>
                       <div className="mt-3.5 grid grid-cols-2 gap-2">
                         <button
@@ -309,7 +330,7 @@ export default function WebsitesBuilt({ onNavigate }: { onNavigate?: (path: stri
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-brand to-sky py-2 text-xs font-bold text-white shadow-md transition hover:brightness-110"
                         >
-                          <PhoneCall size={13} /> Live Website
+                          <PhoneCall size={13} /> Open Site
                         </a>
                       </div>
                     </div>
@@ -318,19 +339,24 @@ export default function WebsitesBuilt({ onNavigate }: { onNavigate?: (path: stri
 
                 {/* Card Footer Bar */}
                 <div className="flex items-center justify-between gap-2 border-t border-navy/8 bg-white px-5 py-4">
-                  <a
-                    href={site.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-w-0 items-center gap-1.5 text-sm font-black text-navy transition hover:text-brand"
-                  >
-                    <span className="truncate">{site.name}</span>
-                    <ArrowUpRight size={15} className="shrink-0 text-brand" />
-                  </a>
+                  <div className="min-w-0">
+                    <a
+                      href={site.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex max-w-full items-center gap-1.5 text-sm font-black text-navy transition hover:text-brand"
+                    >
+                      <span className="truncate">{site.name}</span>
+                      <ArrowUpRight size={15} className="shrink-0 text-brand" />
+                    </a>
+                    <div className="truncate font-mono text-[10px] text-navy/45">
+                      {site.location} · {site.phone}
+                    </div>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setCallOverlayId(showCallCard ? null : site.id)}
-                    className="shrink-0 rounded-full bg-mist px-3 py-1 font-mono text-[10px] font-bold text-brand transition hover:bg-brand hover:text-white"
+                    className="shrink-0 rounded-full bg-mist px-3 py-1.5 font-mono text-[10px] font-bold text-brand transition hover:bg-brand hover:text-white"
                   >
                     {showCallCard ? "Close" : "Talk to client"}
                   </button>
@@ -340,6 +366,62 @@ export default function WebsitesBuilt({ onNavigate }: { onNavigate?: (path: stri
           })}
         </div>
       </div>
+
+      {/* Fullscreen Interactive Live Site Modal */}
+      {fullscreenSite && (
+        <div
+          className="fixed inset-0 z-[75] flex items-center justify-center bg-navy/85 p-3 backdrop-blur-md sm:p-6"
+          onClick={() => setFullscreenSite(null)}
+        >
+          <div
+            className="flex h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-navy/10 bg-[#f4f7fe] px-5 py-3.5">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                  <h4 className="truncate text-sm font-black text-navy sm:text-base">
+                    {fullscreenSite.name}
+                  </h4>
+                  <span className="hidden rounded-full bg-brand/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-brand sm:inline">
+                    {fullscreenSite.proofBadge}
+                  </span>
+                </div>
+                <div className="truncate font-mono text-[11px] text-navy/55">
+                  {fullscreenSite.url}
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <a
+                  href={fullscreenSite.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-xs font-bold text-white transition hover:bg-navy"
+                >
+                  Open in New Tab <ArrowUpRight size={13} />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setFullscreenSite(null)}
+                  aria-label="Close fullscreen preview"
+                  className="grid h-9 w-9 place-items-center rounded-full bg-white text-navy shadow-sm transition hover:bg-navy hover:text-white"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+
+            <iframe
+              src={fullscreenSite.url}
+              title={`${fullscreenSite.name} fullscreen live preview`}
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              referrerPolicy="no-referrer"
+              className="h-full w-full flex-1 border-0 bg-white"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }
