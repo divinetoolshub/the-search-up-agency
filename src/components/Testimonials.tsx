@@ -26,7 +26,7 @@ const written = [
     n: "Shane Cobb",
     r: "Owner, At Home Inspections · Auburn, MI",
     metric: "#1 AI Overview Pick",
-    url: "https://athomeinspectionsmi.com/",
+    url: "https://www.athomeinspectionspro.com/",
     c: "from-[#1d4ed8] to-sky",
   },
   {
@@ -72,8 +72,8 @@ const videoStories = [
     r: "Shane Cobb · Auburn, MI · 4.9★ (29 Reviews)",
     i: "AH",
     result: "#1 AI Overview Across Residential Queries + GBP Panel",
-    url: "https://athomeinspectionsmi.com/",
-    displayUrl: "athomeinspectionsmi.com",
+    url: "https://www.athomeinspectionspro.com/",
+    displayUrl: "athomeinspectionspro.com",
   },
   {
     q: "Holding the #1 Map Pack position in Fort Worth for commercial & restaurant cleaning brings steady inbound calls from restaurant owners every week.",
