@@ -23,6 +23,18 @@ section {
   contain: layout style;
 }
 
+/* Skip offscreen layout & paint work on non-sticky heavy sections for instant mobile load */
+#rankings,
+#websites,
+#pricing,
+#simulator,
+#results,
+#comparison,
+#faq {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
 body {
   font-family: var(--font-sans);
   color: var(--color-navy);

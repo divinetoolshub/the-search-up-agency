@@ -233,8 +233,9 @@ export default function Helix3D() {
     const uMouse = gl.getUniformLocation(prog, "uMouse");
 
     const resize = () => {
-      // Cap resolution scale for locked 60/120fps on every GPU
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.15);
+      // Lower pixel ratio on phones for instant load & locked 60fps on mobile GPUs
+      const cap = window.innerWidth < 768 ? 0.78 : 1.15;
+      const dpr = Math.min(window.devicePixelRatio || 1, cap);
       canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
       canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);

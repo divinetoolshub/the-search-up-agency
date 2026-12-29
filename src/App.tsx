@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Cursor from "./components/Cursor";
@@ -6,25 +6,31 @@ import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
 import Helix3D from "./components/Helix3D";
 import HorizontalShowcase from "./components/HorizontalShowcase";
-import TransparencyStats from "./components/TransparencyStats";
-import IndustrySolutions from "./components/IndustrySolutions";
-import Services from "./components/Services";
-import Funnel from "./components/Funnel";
-import Platforms from "./components/Platforms";
-import RankingsShowcase from "./components/RankingsShowcase";
-import WebsitesBuilt from "./components/WebsitesBuilt";
-import Pricing from "./components/Pricing";
-import GrowthSimulator from "./components/GrowthSimulator";
-import Roadmap from "./components/Roadmap";
-import ResultsMatrix from "./components/ResultsMatrix";
-import Testimonials from "./components/Testimonials";
-import AgencyComparison from "./components/AgencyComparison";
-import Faq from "./components/Faq";
-import Footer from "./components/Footer";
-import VoiceAgent from "./components/VoiceAgent";
-import ServicePage from "./pages/ServicePage";
-import { AboutPage, CaseStudiesPage, ContactPage, PricingPage } from "./pages/SubPages";
 import { cn } from "./utils/cn";
+
+// Lazy-load below-the-fold sections & subpages for instant mobile First Contentful Paint
+const RankingsShowcase = lazy(() => import("./components/RankingsShowcase"));
+const WebsitesBuilt = lazy(() => import("./components/WebsitesBuilt"));
+const Testimonials = lazy(() => import("./components/Testimonials"));
+const TransparencyStats = lazy(() => import("./components/TransparencyStats"));
+const Services = lazy(() => import("./components/Services"));
+const IndustrySolutions = lazy(() => import("./components/IndustrySolutions"));
+const Funnel = lazy(() => import("./components/Funnel"));
+const Platforms = lazy(() => import("./components/Platforms"));
+const Pricing = lazy(() => import("./components/Pricing"));
+const GrowthSimulator = lazy(() => import("./components/GrowthSimulator"));
+const Roadmap = lazy(() => import("./components/Roadmap"));
+const ResultsMatrix = lazy(() => import("./components/ResultsMatrix"));
+const AgencyComparison = lazy(() => import("./components/AgencyComparison"));
+const Faq = lazy(() => import("./components/Faq"));
+const Footer = lazy(() => import("./components/Footer"));
+const VoiceAgent = lazy(() => import("./components/VoiceAgent"));
+
+const ServicePage = lazy(() => import("./pages/ServicePage"));
+const AboutPage = lazy(() => import("./pages/SubPages").then((m) => ({ default: m.AboutPage })));
+const CaseStudiesPage = lazy(() => import("./pages/SubPages").then((m) => ({ default: m.CaseStudiesPage })));
+const ContactPage = lazy(() => import("./pages/SubPages").then((m) => ({ default: m.ContactPage })));
+const PricingPage = lazy(() => import("./pages/SubPages").then((m) => ({ default: m.PricingPage })));
 
 function readRoute(): string {
   const hash = window.location.hash.replace(/^#/, "");
@@ -83,12 +89,40 @@ export default function App() {
   const renderPage = () => {
     if (route.startsWith("/services/")) {
       const slug = route.replace("/services/", "");
-      return <ServicePage slug={slug} onNavigate={navigate} />;
+      return (
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <ServicePage slug={slug} onNavigate={navigate} />
+        </Suspense>
+      );
     }
-    if (route === "/pricing") return <PricingPage onNavigate={navigate} />;
-    if (route === "/case-studies") return <CaseStudiesPage onNavigate={navigate} />;
-    if (route === "/about") return <AboutPage onNavigate={navigate} />;
-    if (route === "/contact") return <ContactPage onNavigate={navigate} />;
+    if (route === "/pricing") {
+      return (
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <PricingPage onNavigate={navigate} />
+        </Suspense>
+      );
+    }
+    if (route === "/case-studies") {
+      return (
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <CaseStudiesPage onNavigate={navigate} />
+        </Suspense>
+      );
+    }
+    if (route === "/about") {
+      return (
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <AboutPage onNavigate={navigate} />
+        </Suspense>
+      );
+    }
+    if (route === "/contact") {
+      return (
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <ContactPage onNavigate={navigate} />
+        </Suspense>
+      );
+    }
 
     return (
       <>
@@ -96,20 +130,22 @@ export default function App() {
         <Marquee />
         <Helix3D />
         <HorizontalShowcase onNavigate={navigate} />
-        <RankingsShowcase />
-        <WebsitesBuilt onNavigate={navigate} />
-        <Testimonials />
-        <TransparencyStats />
-        <Services onNavigate={navigate} />
-        <IndustrySolutions onNavigate={navigate} />
-        <Funnel />
-        <Platforms />
-        <Pricing onNavigate={navigate} />
-        <GrowthSimulator />
-        <Roadmap />
-        <ResultsMatrix />
-        <AgencyComparison />
-        <Faq />
+        <Suspense fallback={null}>
+          <RankingsShowcase />
+          <WebsitesBuilt onNavigate={navigate} />
+          <Testimonials />
+          <TransparencyStats />
+          <Services onNavigate={navigate} />
+          <IndustrySolutions onNavigate={navigate} />
+          <Funnel />
+          <Platforms />
+          <Pricing onNavigate={navigate} />
+          <GrowthSimulator />
+          <Roadmap />
+          <ResultsMatrix />
+          <AgencyComparison />
+          <Faq />
+        </Suspense>
       </>
     );
   };
@@ -119,10 +155,10 @@ export default function App() {
       <Navbar currentPath={route} onNavigate={navigate} />
       <Cursor />
       <main>{renderPage()}</main>
-      <Footer onNavigate={navigate} />
-
-      {/* Auto-Welcome Floating AI Voice Agent with full site knowledge */}
-      <VoiceAgent onNavigate={navigate} />
+      <Suspense fallback={null}>
+        <Footer onNavigate={navigate} />
+        <VoiceAgent onNavigate={navigate} />
+      </Suspense>
 
       <button
         aria-label="Back to top"

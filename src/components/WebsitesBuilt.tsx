@@ -88,6 +88,7 @@ function LiveSiteFrame({
   const wrapRef = useRef<HTMLDivElement>(null);
   const [boxWidth, setBoxWidth] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  const [shouldMount, setShouldMount] = useState(false);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -99,7 +100,23 @@ function LiveSiteFrame({
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
-    return () => ro.disconnect();
+
+    // Mount live external iframe ONLY when this card nears the viewport (0 MB initial load!)
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldMount(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "180px 0px" },
+    );
+    io.observe(el);
+
+    return () => {
+      ro.disconnect();
+      io.disconnect();
+    };
   }, []);
 
   // On mobile (< 640px viewport), render native 100% width so the client's real mobile site fills edge-to-edge with zero white gap!
@@ -142,19 +159,21 @@ function LiveSiteFrame({
               }
         }
       >
-        <iframe
-          src={site.url}
-          title={`${site.name} live website`}
-          loading="lazy"
-          onLoad={() => setLoaded(true)}
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-          referrerPolicy="no-referrer"
-          className={cn(
-            "h-full w-full border-0 bg-white transition-opacity duration-500",
-            loaded ? "opacity-100" : "opacity-0",
-            interactive ? "pointer-events-auto" : "pointer-events-none",
-          )}
-        />
+        {shouldMount && (
+          <iframe
+            src={site.url}
+            title={`${site.name} live website`}
+            loading="lazy"
+            onLoad={() => setLoaded(true)}
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            referrerPolicy="no-referrer"
+            className={cn(
+              "h-full w-full border-0 bg-white transition-opacity duration-500",
+              loaded ? "opacity-100" : "opacity-0",
+              interactive ? "pointer-events-auto" : "pointer-events-none",
+            )}
+          />
+        )}
       </div>
 
       {/* Subtle top-left live badge when not interacting */}

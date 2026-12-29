@@ -366,6 +366,7 @@ function ClientProofBlock({
                 src={card.image}
                 alt={card.alt}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
               />
               <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-navy/85 px-2.5 py-1 font-mono text-[10px] font-bold text-sky backdrop-blur-md">
