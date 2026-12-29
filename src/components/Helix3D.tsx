@@ -159,12 +159,24 @@ export default function Helix3D() {
     (p) => {
       scrollRef.current = p;
 
-      const a1 = clamp(1 - Math.abs(p - 0.24) * 3.4);
+      const isMobile = window.innerWidth < 768;
+      if (isMobile) {
+        if (act1Ref.current) {
+          act1Ref.current.style.opacity = "1";
+          act1Ref.current.style.transform = "none";
+        }
+        if (act2Ref.current) {
+          act2Ref.current.style.opacity = "0";
+        }
+        return;
+      }
+
+      const a1 = clamp(1 - Math.max(0, p - 0.24) * 3.4);
       const a2 = clamp((p - 0.52) * 3.2);
 
       if (act1Ref.current) {
         act1Ref.current.style.opacity = a1.toFixed(3);
-        act1Ref.current.style.transform = `translate3d(0, ${((0.24 - p) * 52).toFixed(1)}px, 0) scale(${(0.93 + a1 * 0.07).toFixed(3)})`;
+        act1Ref.current.style.transform = `translate3d(0, ${(-p * 52).toFixed(1)}px, 0) scale(${(0.95 + a1 * 0.05).toFixed(3)})`;
       }
       if (act2Ref.current) {
         act2Ref.current.style.opacity = a2.toFixed(3);
@@ -277,10 +289,10 @@ export default function Helix3D() {
     <section
       id="helix"
       ref={sectionRef}
-      className="relative h-[180vh] bg-[#030917] text-white md:h-[230vh]"
+      className="relative h-[62svh] bg-[#030917] text-white md:h-[210vh]"
     >
       <div
-        className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden"
+        className="relative flex h-full w-full items-center justify-center overflow-hidden md:sticky md:top-0 md:h-[100svh]"
         style={{
           backgroundImage:
             "radial-gradient(ellipse 60% 55% at 50% 50%, rgba(18,181,255,0.22), #030917 75%)",

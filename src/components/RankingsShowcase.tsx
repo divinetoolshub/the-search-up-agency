@@ -225,24 +225,25 @@ function ClientProofBlock({
       )}
     >
       {/* Top Row: Name + KPI Cards + Big Index Number */}
-      <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-        <div>
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <h3 className="text-3xl font-black tracking-tight sm:text-4xl">{client.name}</h3>
+      <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-8">
+        <div className="min-w-0">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 max-w-full">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h3 className="text-2xl font-black tracking-tight sm:text-4xl">{client.name}</h3>
                 <a
                   href={client.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[11px] font-bold transition",
+                    "inline-flex max-w-full items-center gap-1 rounded-full px-3 py-1 font-mono text-[11px] font-bold transition",
                     isBlue
                       ? "border border-white/25 bg-white/15 text-white hover:bg-white hover:text-navy"
                       : "border border-brand/20 bg-brand/5 text-brand hover:bg-brand hover:text-white",
                   )}
                 >
-                  {client.displayUrl} <ArrowUpRight size={12} />
+                  <span className="truncate">{client.displayUrl}</span>
+                  <ArrowUpRight size={12} className="shrink-0" />
                 </a>
               </div>
               <div

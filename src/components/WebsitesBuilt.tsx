@@ -86,7 +86,7 @@ function LiveSiteFrame({
   interactive: boolean;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.3);
+  const [boxWidth, setBoxWidth] = useState(0);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -94,7 +94,7 @@ function LiveSiteFrame({
     if (!el) return;
     const update = () => {
       const w = el.clientWidth;
-      if (w > 0) setScale(w / DESKTOP_W);
+      if (w > 0) setBoxWidth(w);
     };
     update();
     const ro = new ResizeObserver(update);
@@ -102,10 +102,19 @@ function LiveSiteFrame({
     return () => ro.disconnect();
   }, []);
 
-  const iframeHeight = interactive ? Math.ceil(FRAME_H / scale) : 2100;
+  // On mobile (< 640px viewport), render native 100% width so the client's real mobile site fills edge-to-edge with zero white gap!
+  const isMobileCard = typeof window !== "undefined" && window.innerWidth < 640;
+  const scale = isMobileCard ? 1 : (boxWidth || 380) / DESKTOP_W;
+  const iframeHeight = isMobileCard
+    ? interactive
+      ? 360
+      : 680
+    : interactive
+      ? Math.ceil(FRAME_H / scale)
+      : 2100;
 
   return (
-    <div ref={wrapRef} className="relative h-[260px] w-full overflow-hidden bg-[#0a1428] sm:h-[340px]">
+    <div ref={wrapRef} className="relative h-[360px] w-full overflow-hidden bg-[#0a1428] sm:h-[340px]">
       {/* Loading Shimmer */}
       {!loaded && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#07132c] via-[#0c214e] to-[#13387c] text-white/80">
@@ -117,17 +126,21 @@ function LiveSiteFrame({
         </div>
       )}
 
-      {/* Scaled Live Desktop Website */}
+      {/* Live Website: Native 100% mobile view on phones, scaled 1280px desktop view on sm+ */}
       <div
         className={cn(
           "origin-top-left transition-transform duration-[3200ms] ease-in-out",
           !interactive && "group-hover:-translate-y-[26%]",
         )}
-        style={{
-          width: DESKTOP_W,
-          height: iframeHeight,
-          transform: `scale(${scale})`,
-        }}
+        style={
+          isMobileCard
+            ? { width: "100%", height: iframeHeight }
+            : {
+                width: DESKTOP_W,
+                height: iframeHeight,
+                transform: `scale(${scale})`,
+              }
+        }
       >
         <iframe
           src={site.url}

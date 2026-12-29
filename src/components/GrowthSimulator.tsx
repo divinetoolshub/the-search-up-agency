@@ -78,9 +78,9 @@ export default function GrowthSimulator() {
         </div>
 
         {/* Interactive Dashboard Card */}
-        <div className="mt-14 grid gap-8 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-2xl sm:p-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-10 grid gap-6 rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur-2xl sm:mt-14 sm:gap-8 sm:p-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Sliders */}
-          <div className="flex flex-col justify-between space-y-7 lg:col-span-5">
+          <div className="flex min-w-0 flex-col justify-between space-y-5 sm:space-y-7 lg:col-span-5">
             <div>
               <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-sky">
                 <Target size={14} /> Current Baseline Metrics
@@ -173,20 +173,20 @@ export default function GrowthSimulator() {
           </div>
 
           {/* Right Column: Projected Impact */}
-          <div className="flex flex-col justify-between rounded-3xl border border-sky/20 bg-gradient-to-br from-navy/90 via-navy to-[#06112c] p-6 shadow-2xl sm:p-8 lg:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between rounded-3xl border border-sky/20 bg-gradient-to-br from-navy/90 via-navy to-[#06112c] p-5 shadow-2xl sm:p-8 lg:col-span-7">
             {/* Top Revenue Stat Card */}
             <div>
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <div>
+              <div className="flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
                   <span className="font-mono text-xs uppercase tracking-widest text-sky">Estimated 6-Month Upside</span>
-                  <div className="mt-1 text-4xl font-black tracking-tight text-white sm:text-5xl">
+                  <div className="mt-1 text-3xl font-black tracking-tight text-white sm:text-5xl">
                     +${revenueUpside.toLocaleString()}
-                    <span className="text-lg font-medium text-white/50"> /month</span>
+                    <span className="text-base font-medium text-white/50 sm:text-lg"> /month</span>
                   </div>
                 </div>
-                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-right">
+                <div className="self-start rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 sm:self-auto sm:text-right">
                   <span className="font-mono text-[10px] uppercase text-emerald-400">Annual Run-Rate</span>
-                  <div className="font-mono text-lg font-bold text-emerald-400">+${annualUpside.toLocaleString()}</div>
+                  <div className="font-mono text-base font-bold text-emerald-400 sm:text-lg">+${annualUpside.toLocaleString()}</div>
                 </div>
               </div>
 
