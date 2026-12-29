@@ -18,7 +18,7 @@ const written = [
     n: "Raymond · Tax Maven",
     r: "New Windsor, NY · 5.0★ Rated EA",
     metric: "5.0★ Map Pack + AI",
-    url: "https://www.taxmaven24.com/",
+    url: "https://taxmavenaccountingservices.com/",
     c: "from-[#0a1a3c] to-brand",
   },
   {
@@ -63,8 +63,8 @@ const videoStories = [
     r: "New Windsor & Hudson Valley, NY · 5.0★",
     i: "TM",
     result: "Top-3 Map Pack (2 Regions) + AI Overview Cited",
-    url: "https://www.taxmaven24.com/",
-    displayUrl: "taxmaven24.com",
+    url: "https://taxmavenaccountingservices.com/",
+    displayUrl: "taxmavenaccountingservices.com",
   },
   {
     q: "Being highlighted #1 in Google's AI Overview alongside our Knowledge Panel in Auburn, MI gives homebuyers instant confidence to call us first.",

@@ -42,8 +42,8 @@ const builtSites: BuiltSite[] = [
     name: "Tax Maven",
     category: "featured",
     location: "New Windsor & Hudson Valley, NY",
-    url: "https://www.taxmaven24.com/",
-    displayUrl: "taxmaven24.com",
+    url: "https://taxmavenaccountingservices.com/",
+    displayUrl: "taxmavenaccountingservices.com",
     phone: "(845) 210-9320",
     proofBadge: "5.0★ Map Pack + AI Pick",
   },
@@ -66,16 +66,6 @@ const builtSites: BuiltSite[] = [
     displayUrl: "restaurantandcommercialprofessionalcleaning.com",
     phone: "(817) 231-9796",
     proofBadge: "#1 Fort Worth Map Pack",
-  },
-  {
-    id: "tax-maven-accounting",
-    name: "Tax Maven Accounting Portal",
-    category: "local",
-    location: "Orange & Dutchess County, NY",
-    url: "https://www.taxmavenaccountingservices.com/",
-    displayUrl: "taxmavenaccountingservices.com",
-    phone: "(845) 210-9320",
-    proofBadge: "Regional SEO Expansion",
   },
 ];
 
