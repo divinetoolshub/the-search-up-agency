@@ -115,7 +115,7 @@ function LiveSiteFrame({
   const iframeHeight = interactive ? Math.ceil(FRAME_H / scale) : 2100;
 
   return (
-    <div ref={wrapRef} className="relative h-[340px] w-full overflow-hidden bg-[#0a1428]">
+    <div ref={wrapRef} className="relative h-[260px] w-full overflow-hidden bg-[#0a1428] sm:h-[340px]">
       {/* Loading Shimmer */}
       {!loaded && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#07132c] via-[#0c214e] to-[#13387c] text-white/80">
@@ -266,7 +266,7 @@ export default function WebsitesBuilt({ onNavigate }: { onNavigate?: (path: stri
                       )}
                     >
                       <MousePointerClick size={10} />
-                      {isInteractive ? "Live" : "Interact"}
+                      <span className="hidden sm:inline">{isInteractive ? "Live" : "Interact"}</span>
                     </button>
                     <button
                       type="button"

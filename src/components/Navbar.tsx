@@ -242,9 +242,9 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
           type="button"
           aria-label="Toggle menu"
           onClick={() => setMobileOpen((m) => !m)}
-          className="pointer-events-auto grid h-11 w-11 justify-self-start place-items-center rounded-full bg-white/90 text-navy shadow-lg backdrop-blur-xl lg:hidden"
+          className="pointer-events-auto grid h-10 w-10 justify-self-start place-items-center rounded-full bg-white/90 text-navy shadow-lg backdrop-blur-xl sm:h-11 sm:w-11 lg:hidden"
         >
-          {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+          {mobileOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
 
         {/* Center Logo Pill */}
@@ -253,30 +253,30 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
           onClick={() => go("/")}
           aria-label="Go to homepage"
           className={cn(
-            "pointer-events-auto justify-self-center rounded-full bg-white/95 px-6 shadow-xl shadow-navy/10 backdrop-blur-xl transition-all duration-300",
-            scrolled ? "py-1.5" : "py-2.5",
+            "pointer-events-auto justify-self-center rounded-full bg-white/95 px-3.5 shadow-xl shadow-navy/10 backdrop-blur-xl transition-all duration-300 sm:px-6",
+            scrolled ? "py-1.5" : "py-1.5 sm:py-2.5",
           )}
         >
-          <Logo className={cn("transition-all duration-300", scrolled ? "h-8" : "h-11")} />
+          <Logo className={cn("transition-all duration-300", scrolled ? "h-7 sm:h-8" : "h-8 sm:h-11")} />
         </button>
 
         {/* Right Free Audit CTA */}
         <button
           type="button"
           onClick={() => go("/contact")}
-          className="pointer-events-auto group inline-flex items-center gap-2 justify-self-end rounded-full bg-navy py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-lg shadow-navy/20 transition hover:bg-brand"
+          className="pointer-events-auto group inline-flex items-center gap-1.5 justify-self-end rounded-full bg-navy py-1 pl-3.5 pr-1 text-xs font-semibold text-white shadow-lg shadow-navy/20 transition hover:bg-brand sm:gap-2 sm:py-1.5 sm:pl-5 sm:pr-1.5 sm:text-sm"
         >
           <span className="hidden sm:inline">Get a free audit</span>
           <span className="sm:hidden">Audit</span>
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-navy transition group-hover:rotate-45">
-            <ArrowUpRight size={16} />
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-white text-navy transition group-hover:rotate-45 sm:h-8 sm:w-8">
+            <ArrowUpRight size={15} />
           </span>
         </button>
       </div>
 
       {/* Mobile Slide-Down Navigation Drawer */}
       {mobileOpen && (
-        <div className="pointer-events-auto mx-4 mt-3 rounded-3xl border border-navy/10 bg-white/95 p-5 shadow-2xl backdrop-blur-2xl lg:hidden">
+        <div className="pointer-events-auto mx-3 mt-2.5 max-h-[78vh] overflow-y-auto rounded-3xl border border-navy/10 bg-white/95 p-4 shadow-2xl backdrop-blur-2xl sm:mx-4 sm:p-5 lg:hidden">
           <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-navy/45">
             Services
           </div>

@@ -218,7 +218,7 @@ function ClientProofBlock({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-[2.5rem] p-6 shadow-2xl transition-all sm:p-10",
+        "relative overflow-hidden rounded-[1.75rem] p-5 shadow-2xl transition-all sm:rounded-[2.5rem] sm:p-10",
         isBlue
           ? "bg-gradient-to-br from-[#071845] via-brand to-[#0ea5e9] text-white shadow-brand/25"
           : "border border-navy/10 bg-white text-navy shadow-navy/8",
@@ -282,7 +282,7 @@ function ClientProofBlock({
           >
             {client.num}
           </span>
-          <div className="grid w-full grid-cols-3 gap-3">
+          <div className="grid w-full grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
             {client.kpis.map((k) => (
               <div
                 key={k.label}

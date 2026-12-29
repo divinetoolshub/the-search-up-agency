@@ -115,11 +115,10 @@ export default function HorizontalShowcase({ onNavigate }: { onNavigate?: (path:
     <section
       id="showcase"
       ref={sectionRef}
-      className="relative bg-[#040b1d] text-white"
-      style={{ height: "240vh" }}
+      className="relative h-[200vh] bg-[#040b1d] text-white md:h-[240vh]"
     >
       <div
-        className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-16"
+        className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-14 sm:pt-16"
         style={{
           backgroundImage:
             "radial-gradient(ellipse 70% 55% at 50% 45%, rgba(31,107,255,0.22), rgba(4,11,29,0) 75%)",

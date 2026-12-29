@@ -277,11 +277,10 @@ export default function Helix3D() {
     <section
       id="helix"
       ref={sectionRef}
-      className="relative bg-[#030917] text-white"
-      style={{ height: "230vh" }}
+      className="relative h-[180vh] bg-[#030917] text-white md:h-[230vh]"
     >
       <div
-        className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden"
+        className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden"
         style={{
           backgroundImage:
             "radial-gradient(ellipse 60% 55% at 50% 50%, rgba(18,181,255,0.22), #030917 75%)",
@@ -295,11 +294,11 @@ export default function Helix3D() {
           ref={act1Ref}
           className="pointer-events-none relative z-20 flex flex-col items-center justify-center px-4 text-center select-none will-change-transform"
         >
-          <span className="font-mono text-xs font-bold uppercase tracking-[0.42em] text-sky sm:text-sm">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-sky sm:text-sm sm:tracking-[0.42em]">
             Fluid Growth Architecture
           </span>
           <h2
-            className="mt-3 text-[clamp(2.6rem,7.8vw,6.8rem)] font-black leading-[0.94] tracking-[-0.04em] text-white"
+            className="mt-3 text-[clamp(1.95rem,7.4vw,6.8rem)] font-black leading-[0.95] tracking-[-0.04em] text-white"
             style={{ textShadow: "0 14px 48px rgba(3,9,23,0.9)" }}
           >
             STRATEGIC
@@ -315,11 +314,11 @@ export default function Helix3D() {
           ref={act2Ref}
           className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-4 text-center opacity-0 select-none will-change-transform"
         >
-          <span className="font-mono text-xs font-bold uppercase tracking-[0.42em] text-sky sm:text-sm">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-sky sm:text-sm sm:tracking-[0.42em]">
             Engineered For Revenue
           </span>
           <h2
-            className="mt-3 text-[clamp(2.6rem,7.8vw,6.8rem)] font-black leading-[0.94] tracking-[-0.04em] text-white"
+            className="mt-3 text-[clamp(1.95rem,7.4vw,6.8rem)] font-black leading-[0.95] tracking-[-0.04em] text-white"
             style={{ textShadow: "0 14px 48px rgba(3,9,23,0.9)" }}
           >
             THE SEARCH UP

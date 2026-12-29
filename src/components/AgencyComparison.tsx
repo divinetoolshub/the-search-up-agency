@@ -97,16 +97,16 @@ export default function AgencyComparison() {
         </div>
 
         {/* Comparison Table / Matrix */}
-        <div className="mt-16 overflow-hidden rounded-[2.5rem] border border-white/10 bg-navy/50 backdrop-blur-xl shadow-2xl">
-          {/* Table Header */}
-          <div className="grid grid-cols-1 border-b border-white/10 bg-white/5 p-6 text-sm font-bold sm:grid-cols-12 sm:px-8 sm:py-5">
+        <div className="mt-12 overflow-hidden rounded-[1.75rem] border border-white/10 bg-navy/50 shadow-2xl backdrop-blur-xl sm:mt-16 sm:rounded-[2.5rem]">
+          {/* Table Header (desktop only) */}
+          <div className="hidden border-b border-white/10 bg-white/5 px-8 py-5 text-sm font-bold sm:grid sm:grid-cols-12">
             <div className="font-mono text-xs uppercase tracking-widest text-white/50 sm:col-span-4">
               Capability &amp; Operations
             </div>
-            <div className="mt-2 font-mono text-xs uppercase tracking-widest text-red-400/80 sm:col-span-4 sm:mt-0">
+            <div className="font-mono text-xs uppercase tracking-widest text-red-400/80 sm:col-span-4">
               Traditional Agencies
             </div>
-            <div className="mt-2 font-mono text-xs uppercase tracking-widest text-sky sm:col-span-4 sm:mt-0">
+            <div className="font-mono text-xs uppercase tracking-widest text-sky sm:col-span-4">
               The SearchUp Model
             </div>
           </div>

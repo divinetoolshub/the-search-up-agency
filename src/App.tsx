@@ -128,11 +128,11 @@ export default function App() {
         aria-label="Back to top"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         className={cn(
-          "fixed bottom-6 left-1/2 z-50 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full bg-white shadow-2xl shadow-navy/20 transition-all duration-500 hover:bg-navy hover:text-white",
+          "fixed bottom-4 left-4 z-50 grid h-11 w-11 place-items-center rounded-full border border-navy/10 bg-white/95 text-navy shadow-2xl shadow-navy/20 backdrop-blur-md transition-all duration-500 hover:bg-navy hover:text-white sm:bottom-6 sm:left-1/2 sm:h-14 sm:w-14 sm:-translate-x-1/2",
           showTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-10 opacity-0",
         )}
       >
-        <ArrowUp size={20} />
+        <ArrowUp size={18} />
       </button>
     </div>
   );

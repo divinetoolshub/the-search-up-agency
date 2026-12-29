@@ -41,10 +41,10 @@ function querySiteKnowledge(rawInput: string): KnowledgeMatch {
     };
   }
 
-  if (/(local map|map pack|gmb|google business|towing|dumpster|local seo)/.test(q)) {
+  if (/(local map|map pack|gmb|google business|tax|laptop|cleaning|inspection|local seo)/.test(q)) {
     return {
       reply:
-        "For Local Map Pack dominance, our Local SEO plan starts at $499/mo (up to 15 keywords + full Google Business Profile optimization). For example, Amar Towing hit #1 in the Map Pack with 4,581 profile interactions (+125.4%) and 817 calls, and Austin Dumpsters ranks across 3 cities with 5.0★ reviews.",
+        "For Local Map Pack & AI Overview dominance, our Local SEO plan starts at $499/mo. Our active clients — Jas Computer Repairs (4.9★, #1 Organic & AI Overview), Tax Maven (5.0★ Map Pack), At Home Inspections (#1 AI Overview), and Fort Worth Commercial Cleaning (#1 Map Pack) — dominate their local markets.",
       section: { id: "rankings", label: "See Live Map Pack Rankings" },
     };
   }
@@ -89,10 +89,10 @@ function querySiteKnowledge(rawInput: string): KnowledgeMatch {
     };
   }
 
-  if (/(web|website|built|portfolio|design|develop|landing page|gutter|real estate|cro)/.test(q)) {
+  if (/(web|website|built|portfolio|design|develop|landing page|cro)/.test(q)) {
     return {
       reply:
-        "We've built 260+ high-converting websites — like Malibu Gutters, Kritical Towing Inc., and Bill Albright Real Estate — achieving 98 PageSpeed and +64% conversion lifts in 4–6 weeks.",
+        "We've built 260+ high-converting websites — including Jas Computer Repairs, Tax Maven, At Home Inspections, and Restaurant & Commercial Cleaning — engineered for fast loads and top local rankings.",
       section: { id: "websites", label: "See Websites We Built", route: "/services/web-design" },
     };
   }
@@ -177,6 +177,7 @@ export default function VoiceAgent({ onNavigate }: VoiceAgentProps) {
   const recognitionRef = useRef<any>(null);
   const scrollEndRef = useRef<HTMLDivElement>(null);
   const welcomedRef = useRef(false);
+  const autoCloseRef = useRef<number | null>(null);
 
   const speakText = (text: string) => {
     if (!voiceEnabled || typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -199,13 +200,18 @@ export default function VoiceAgent({ onNavigate }: VoiceAgentProps) {
     }
   };
 
-  // Auto-welcome immediately on site load + attempt automatic voice greeting
+  // Auto-welcome immediately on site load + auto-close welcome popup after 10 seconds
   useEffect(() => {
     const timer = window.setTimeout(() => {
       if (welcomedRef.current) return;
       welcomedRef.current = true;
       setShowWelcomeToast(true);
       speakText(WELCOME_TEXT);
+
+      // Automatically close the floating welcome popup after 10 seconds
+      autoCloseRef.current = window.setTimeout(() => {
+        setShowWelcomeToast(false);
+      }, 10000);
     }, 250);
 
     const onFirstGesture = () => {
@@ -227,6 +233,7 @@ export default function VoiceAgent({ onNavigate }: VoiceAgentProps) {
 
     return () => {
       window.clearTimeout(timer);
+      if (autoCloseRef.current) window.clearTimeout(autoCloseRef.current);
       window.removeEventListener("pointerdown", onFirstGesture);
       try {
         recognitionRef.current?.stop();
@@ -351,10 +358,10 @@ export default function VoiceAgent({ onNavigate }: VoiceAgentProps) {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
-      {/* Auto-Welcome Marketing Perspective Bubble (appears automatically when site opens) */}
+    <div className="fixed bottom-3.5 right-3.5 z-50 flex flex-col items-end sm:bottom-5 sm:right-5">
+      {/* Auto-Welcome Marketing Perspective Bubble (auto-closes after 10 seconds) */}
       {showWelcomeToast && !open && (
-        <div className="card-in mb-3 w-[min(90vw,340px)] rounded-3xl border border-sky/25 bg-[#071128]/95 p-4 text-white shadow-[0_20px_55px_rgba(5,13,34,0.55)] backdrop-blur-2xl">
+        <div className="card-in mb-2.5 w-[min(calc(100vw-1.75rem),335px)] overflow-hidden rounded-3xl border border-sky/25 bg-[#071128]/95 p-3.5 text-white shadow-[0_20px_55px_rgba(5,13,34,0.55)] backdrop-blur-2xl sm:mb-3 sm:p-4">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-sky">
               <span className="h-2 w-2 animate-ping rounded-full bg-sky" />
@@ -573,12 +580,12 @@ export default function VoiceAgent({ onNavigate }: VoiceAgentProps) {
       </div>
 
       {/* Floating Dock */}
-      <div className="flex items-center gap-2 rounded-full border border-white/15 bg-[#070b1a]/90 p-1.5 shadow-[0_14px_45px_rgba(5,13,34,0.55)] backdrop-blur-xl">
+      <div className="flex items-center gap-1.5 rounded-full border border-white/15 bg-[#070b1a]/90 p-1 shadow-[0_14px_45px_rgba(5,13,34,0.55)] backdrop-blur-xl sm:gap-2 sm:p-1.5">
         <button
           type="button"
           onClick={toggleVoiceListen}
           aria-label="Talk to SearchUp Voice AI"
-          className="group relative grid h-11 w-11 place-items-center rounded-full transition-transform hover:scale-105"
+          className="group relative grid h-10 w-10 place-items-center rounded-full transition-transform hover:scale-105 sm:h-11 sm:w-11"
         >
           <span
             className={cn(
@@ -594,7 +601,7 @@ export default function VoiceAgent({ onNavigate }: VoiceAgentProps) {
             style={{ animation: "pulse-ring 2.4s ease-out infinite" }}
           />
           <Mic
-            size={17}
+            size={16}
             className={cn("relative transition-colors", listening ? "text-[#f43f7a]" : "text-sky group-hover:text-white")}
           />
         </button>
@@ -605,9 +612,9 @@ export default function VoiceAgent({ onNavigate }: VoiceAgentProps) {
             setShowWelcomeToast(false);
             setOpen((o) => !o);
           }}
-          className="group flex items-center gap-2.5 rounded-full bg-gradient-to-r from-brand via-[#2563eb] to-sky px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand/30 transition hover:brightness-110"
+          className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-brand via-[#2563eb] to-sky px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-brand/30 transition hover:brightness-110 sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-sm"
         >
-          <MessageCircle size={16} className="transition-transform group-hover:scale-110" />
+          <MessageCircle size={15} className="transition-transform group-hover:scale-110" />
           <span>{open ? "Close AI" : "Chat with us"}</span>
         </button>
       </div>
