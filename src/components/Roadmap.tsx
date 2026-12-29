@@ -6,11 +6,11 @@ import { cn } from "../utils/cn";
 type Stage = { t: string; d: string; Icon: LucideIcon; tags: LucideIcon[]; hue: string; soft: string };
 
 const stages: Stage[] = [
-  { t: "Discovery & Audit", d: "We dig into your market, data and competitors to find where the biggest opportunities hide.", Icon: Search, tags: [Search, LineChart], hue: "#f43f7a", soft: "#fde7ee" },
-  { t: "Strategy & Planning", d: "A clear 90-day plan: goals, channels, budget and the KPIs we'll be held to.", Icon: Compass, tags: [Compass, TrendingUp], hue: "#ff7a3d", soft: "#ffeadf" },
-  { t: "Creative & Content", d: "Messaging, visuals and content designed to stop the scroll and earn the click.", Icon: PenTool, tags: [PenTool, Search], hue: "#12b5ff", soft: "#e0f4ff" },
-  { t: "Build & Setup", d: "Tracking, landing pages and campaigns built cleanly — shipped in small, visible increments.", Icon: Settings2, tags: [Settings2, LineChart], hue: "#1f6bff", soft: "#e4edff" },
-  { t: "Launch", d: "Everything goes live with monitoring in place from the very first impression.", Icon: Rocket, tags: [Rocket, TrendingUp], hue: "#7c3aed", soft: "#efe6ff" },
+  { t: "Discovery & Audit", d: "We dig into your market, data and competitors to find where the biggest opportunities hide.", Icon: Search, tags: [Search, LineChart], hue: "#1f6bff", soft: "#e4edff" },
+  { t: "Strategy & Planning", d: "A clear 90-day plan: goals, channels, budget and the KPIs we'll be held to.", Icon: Compass, tags: [Compass, TrendingUp], hue: "#0ea5e9", soft: "#e0f4ff" },
+  { t: "Creative & Content", d: "Messaging, visuals and content designed to stop the scroll and earn the click.", Icon: PenTool, tags: [PenTool, Search], hue: "#12b5ff", soft: "#e0f6ff" },
+  { t: "Build & Setup", d: "Tracking, landing pages and campaigns built cleanly — shipped in small, visible increments.", Icon: Settings2, tags: [Settings2, LineChart], hue: "#2563eb", soft: "#e5eeff" },
+  { t: "Launch", d: "Everything goes live with monitoring in place from the very first impression.", Icon: Rocket, tags: [Rocket, TrendingUp], hue: "#0284c7", soft: "#e0f2fe" },
   { t: "Optimise & Test", d: "Weekly experiments on creatives, keywords and pages to lower cost and lift conversion.", Icon: LineChart, tags: [LineChart, Settings2], hue: "#10b981", soft: "#dcf7ee" },
   { t: "Scale & Report", d: "We double down on winners and send transparent reports you can actually read.", Icon: TrendingUp, tags: [TrendingUp, Rocket], hue: "#1f6bff", soft: "#e4edff" },
 ];
@@ -23,43 +23,52 @@ export default function Roadmap() {
   const nodeTop = 22 + clamp(p) * 56;
 
   return (
-    <section id="roadmap" ref={ref} className="relative bg-white" style={{ height: `${n * 75 + 100}vh` }}>
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-4 pt-20 sm:px-8">
+    <section id="roadmap" ref={ref} className="relative h-[340vh] bg-white lg:h-[580vh]">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden px-4 pb-16 pt-20 sm:px-8 lg:pb-0">
         <div className="text-center">
-          <div className="font-mono text-xs uppercase tracking-[0.3em] text-navy/45">Our engineering lifecycle</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-navy/45 sm:text-xs sm:tracking-[0.3em]">
+            Our engineering lifecycle
+          </div>
           <Words
             text={"A roadmap to *Search_Up"}
-            className="mt-3 text-[clamp(2rem,5vw,4.4rem)] font-black leading-none tracking-[-0.04em]"
-            accentClass="bg-gradient-to-r from-[#f43f7a] via-[#ff7a3d] to-[#1f6bff] bg-clip-text text-transparent"
+            className="mt-2.5 text-[clamp(1.85rem,5vw,4.4rem)] font-black leading-[1.02] tracking-[-0.04em] sm:mt-3"
+            accentClass="bg-gradient-to-r from-brand via-sky to-[#0284c7] bg-clip-text text-transparent"
           />
         </div>
 
-        <div className="mx-auto mt-8 grid w-full max-w-6xl flex-none items-center gap-6 lg:mt-12 lg:grid-cols-[1fr_88px_1fr]">
-          {/* number */}
-          <div className="flex items-end gap-4 lg:flex-col lg:items-end lg:justify-self-end lg:gap-6">
-            <div className="flex items-baseline gap-2">
-              <span key={idx} className="card-in text-[clamp(4.5rem,13vw,10rem)] font-black leading-none tracking-[-0.06em]" style={{ color: s.hue }}>
+        <div className="mx-auto mt-6 grid w-full max-w-6xl min-w-0 flex-none items-center gap-5 lg:mt-12 lg:grid-cols-[1fr_88px_1fr] lg:gap-6">
+          {/* Stage counter + progress pills (stacked cleanly on mobile so nothing overflows) */}
+          <div className="flex flex-col items-center gap-3 lg:items-end lg:justify-self-end lg:gap-6">
+            <div className="flex items-baseline gap-2 whitespace-nowrap">
+              <span
+                key={idx}
+                className="card-in text-6xl font-black leading-none tracking-[-0.06em] sm:text-7xl lg:text-[9rem]"
+                style={{ color: s.hue }}
+              >
                 {String(idx + 1).padStart(2, "0")}
               </span>
-              <span className="text-2xl font-bold text-navy/30">/ {String(n).padStart(2, "0")}</span>
+              <span className="text-xl font-bold text-navy/30 sm:text-2xl">/ {String(n).padStart(2, "0")}</span>
             </div>
-            <div className="mb-3 flex gap-2 lg:mb-0">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               {stages.map((x, i) => (
                 <span
                   key={i}
-                  className={cn("h-1.5 rounded-full transition-all duration-500", i === idx ? "w-12" : "w-6")}
+                  className={cn(
+                    "h-1.5 rounded-full transition-all duration-500",
+                    i === idx ? "w-8 sm:w-12" : "w-4 sm:w-6",
+                  )}
                   style={{ background: i <= idx ? x.hue : "#e6eaf2", opacity: i === idx ? 1 : i < idx ? 0.45 : 1 }}
                 />
               ))}
             </div>
           </div>
 
-          {/* line */}
+          {/* Desktop vertical timeline */}
           <div className="relative hidden h-[46vh] justify-self-center lg:block">
             <div className="absolute left-1/2 top-0 h-full w-[3px] -translate-x-1/2 rounded-full bg-navy/10" />
             <div
               className="absolute left-1/2 top-0 w-[3px] -translate-x-1/2 rounded-full"
-              style={{ height: `${nodeTop}%`, background: "linear-gradient(#f43f7a,#ff7a3d,#12b5ff,#7c3aed)" }}
+              style={{ height: `${nodeTop}%`, background: "linear-gradient(#1f6bff,#12b5ff,#0ea5e9,#10b981)" }}
             />
             <div
               className="absolute left-1/2 grid h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-white shadow-2xl transition-colors duration-500"
@@ -70,22 +79,22 @@ export default function Roadmap() {
             </div>
           </div>
 
-          {/* card */}
-          <div className="relative lg:h-[46vh]">
+          {/* Stage card (full width inside container on mobile, zero right-edge clipping) */}
+          <div className="relative w-full min-w-0 lg:h-[46vh]">
             <div
               key={idx}
-              className="card-in rounded-3xl border bg-white p-7 shadow-2xl shadow-navy/10 sm:p-9 lg:absolute lg:inset-x-0 lg:-translate-y-1/2"
+              className="card-in w-full rounded-3xl border bg-white p-5 shadow-xl shadow-navy/10 sm:p-8 lg:absolute lg:inset-x-0 lg:-translate-y-1/2 lg:p-9 lg:shadow-2xl"
               style={{ borderColor: `${s.hue}44`, top: `${nodeTop}%` }}
             >
-              <div className="font-mono text-sm font-semibold uppercase tracking-[0.2em]" style={{ color: s.hue }}>
+              <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] sm:text-sm" style={{ color: s.hue }}>
                 Stage {String(idx + 1).padStart(2, "0")}
               </div>
-              <h3 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{s.t}</h3>
-              <p className="mt-3 text-navy/60">{s.d}</p>
-              <div className="mt-6 flex gap-3">
+              <h3 className="mt-2 text-2xl font-black tracking-tight sm:mt-3 sm:text-4xl">{s.t}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-navy/65 sm:mt-3 sm:text-base">{s.d}</p>
+              <div className="mt-5 flex gap-2.5 sm:mt-6 sm:gap-3">
                 {s.tags.map((T, i) => (
-                  <span key={i} className="grid h-12 w-12 place-items-center rounded-xl" style={{ background: s.soft, color: s.hue }}>
-                    <T size={20} />
+                  <span key={i} className="grid h-10 w-10 place-items-center rounded-xl sm:h-12 sm:w-12" style={{ background: s.soft, color: s.hue }}>
+                    <T size={18} />
                   </span>
                 ))}
               </div>

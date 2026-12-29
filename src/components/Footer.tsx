@@ -423,9 +423,9 @@ export default function Footer({ onNavigate }: { onNavigate?: (path: string) => 
       >
         <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 h-full w-full" />
 
-        <Shape kind="square" color="#ffd23f" size={44} className="left-[18%] top-[6%]" speed={-0.06} rotate={14} />
-        <Shape kind="tri" color="#10b981" size={44} className="left-[34%] top-[-2%]" speed={-0.1} slow />
-        <Shape kind="circle" color="#1f6bff" size={36} className="right-[12%] top-[26%]" speed={-0.08} />
+        <Shape kind="square" color="#ffd23f" size={44} className="left-[18%] top-[6%] hidden sm:block" rotate={14} />
+        <Shape kind="tri" color="#10b981" size={44} className="left-[34%] top-[-2%] hidden sm:block" slow />
+        <Shape kind="circle" color="#1f6bff" size={36} className="right-[12%] top-[26%] hidden sm:block" />
 
         <div ref={wordWrapRef} className="relative z-10 will-change-transform">
           <h2

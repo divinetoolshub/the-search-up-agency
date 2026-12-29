@@ -39,13 +39,13 @@ export default function Hero() {
         }}
       />
 
-      <Shape kind="hex" color="#10b981" size={64} className="left-[6%] top-[26%] hidden md:block" speed={-0.14} rotate={12} />
-      <Shape kind="tri" color="#ff7a3d" size={54} className="right-[9%] top-[24%] hidden md:block" speed={-0.22} rotate={-20} slow />
-      <Shape kind="circle" color="#1f6bff" size={44} className="right-[14%] top-[62%] hidden md:block" speed={-0.1} />
-      <Shape kind="square" color="#ffd23f" size={52} className="left-[12%] top-[70%] hidden md:block" speed={-0.18} rotate={24} slow />
-      <Shape kind="ring" color="#12b5ff" size={58} className="left-[44%] top-[16%] hidden md:block" speed={-0.3} />
-      <Shape kind="star" color="#f43f7a" size={46} className="right-[30%] top-[78%] hidden md:block" speed={-0.12} rotate={15} />
-      <Shape kind="cross" color="#7c3aed" size={34} className="left-[30%] top-[82%] hidden md:block" speed={-0.26} slow />
+      <Shape kind="hex" color="#10b981" size={64} className="left-[6%] top-[26%] hidden md:block" rotate={12} />
+      <Shape kind="tri" color="#ff7a3d" size={54} className="right-[9%] top-[24%] hidden md:block" rotate={-20} slow />
+      <Shape kind="circle" color="#1f6bff" size={44} className="right-[14%] top-[62%] hidden md:block" />
+      <Shape kind="square" color="#ffd23f" size={52} className="left-[12%] top-[70%] hidden md:block" rotate={24} slow />
+      <Shape kind="ring" color="#12b5ff" size={58} className="left-[44%] top-[16%] hidden md:block" />
+      <Shape kind="star" color="#f43f7a" size={46} className="right-[30%] top-[78%] hidden md:block" rotate={15} />
+      <Shape kind="cross" color="#7c3aed" size={34} className="left-[30%] top-[82%] hidden md:block" slow />
 
       <div className="relative mx-auto w-full max-w-6xl text-center">
         <Reveal variant="down" className="mb-6 flex justify-center sm:mb-8">

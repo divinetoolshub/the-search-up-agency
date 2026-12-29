@@ -26,7 +26,6 @@ export default function Shape({
   color: string;
   size: number;
   className?: string;
-  speed?: number;
   rotate?: number;
   slow?: boolean;
 }) {
