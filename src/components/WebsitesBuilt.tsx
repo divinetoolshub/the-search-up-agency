@@ -119,19 +119,16 @@ function LiveSiteFrame({
     };
   }, []);
 
-  // On mobile (< 640px viewport), render native 100% width so the client's real mobile site fills edge-to-edge with zero white gap!
-  const isMobileCard = typeof window !== "undefined" && window.innerWidth < 640;
-  const scale = isMobileCard ? 1 : (boxWidth || 380) / DESKTOP_W;
-  const iframeHeight = isMobileCard
-    ? interactive
-      ? 360
-      : 680
-    : interactive
-      ? Math.ceil(FRAME_H / scale)
-      : 2100;
+  const scale = boxWidth > 0 ? boxWidth / DESKTOP_W : 0.28;
+  const frameHeight = boxWidth > 0 && boxWidth < 500 ? 240 : FRAME_H;
+  const iframeHeight = interactive ? Math.ceil(frameHeight / scale) : 1800;
 
   return (
-    <div ref={wrapRef} className="relative h-[360px] w-full overflow-hidden bg-[#0a1428] sm:h-[340px]">
+    <div
+      ref={wrapRef}
+      className="relative w-full overflow-hidden bg-[#0a1428]"
+      style={{ height: frameHeight }}
+    >
       {/* Loading Shimmer */}
       {!loaded && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#07132c] via-[#0c214e] to-[#13387c] text-white/80">
@@ -143,32 +140,35 @@ function LiveSiteFrame({
         </div>
       )}
 
-      {/* Live Website: Native 100% mobile view on phones, scaled 1280px desktop view on sm+ */}
+      {/* Full-width 1280px desktop iframe scaled cleanly to exact card width (prevents Chrome mobile <980px iframe shrink bug) */}
       <div
         className={cn(
-          "origin-top-left transition-transform duration-[3200ms] ease-in-out",
+          "absolute left-0 top-0 origin-top-left transition-transform duration-[3200ms] ease-in-out",
           !interactive && "group-hover:-translate-y-[26%]",
         )}
-        style={
-          isMobileCard
-            ? { width: "100%", height: iframeHeight }
-            : {
-                width: DESKTOP_W,
-                height: iframeHeight,
-                transform: `scale(${scale})`,
-              }
-        }
+        style={{
+          width: DESKTOP_W,
+          height: iframeHeight,
+          transform: `scale(${scale})`,
+        }}
       >
         {shouldMount && (
           <iframe
             src={site.url}
             title={`${site.name} live website`}
+            width={DESKTOP_W}
+            height={iframeHeight}
             loading="lazy"
             onLoad={() => setLoaded(true)}
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
             referrerPolicy="no-referrer"
+            style={{
+              width: `${DESKTOP_W}px`,
+              height: `${iframeHeight}px`,
+              maxWidth: "none",
+            }}
             className={cn(
-              "h-full w-full border-0 bg-white transition-opacity duration-500",
+              "block border-0 bg-white transition-opacity duration-500",
               loaded ? "opacity-100" : "opacity-0",
               interactive ? "pointer-events-auto" : "pointer-events-none",
             )}
@@ -219,7 +219,7 @@ export default function WebsitesBuilt({ onNavigate }: { onNavigate?: (path: stri
           </Reveal>
 
           {/* Category Tabs Pill */}
-          <div className="mt-8 inline-flex flex-wrap justify-center gap-1.5 rounded-full border border-navy/10 bg-white p-1.5 shadow-sm">
+          <div className="mt-7 inline-flex max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border border-navy/10 bg-white p-1.5 shadow-sm sm:mt-8 sm:rounded-full">
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -230,7 +230,7 @@ export default function WebsitesBuilt({ onNavigate }: { onNavigate?: (path: stri
                   setInteractiveId(null);
                 }}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-all duration-300",
+                  "inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all duration-300 sm:gap-2 sm:rounded-full sm:px-5 sm:py-2.5 sm:text-sm",
                   activeTab === t.id
                     ? "bg-gradient-to-r from-brand to-sky text-white shadow-lg shadow-brand/30"
                     : "text-navy/65 hover:text-navy",
