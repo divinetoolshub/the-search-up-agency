@@ -96,18 +96,18 @@ export default function App() {
         <Marquee />
         <Helix3D />
         <HorizontalShowcase onNavigate={navigate} />
+        <RankingsShowcase />
+        <WebsitesBuilt onNavigate={navigate} />
+        <Testimonials />
         <TransparencyStats />
         <Services onNavigate={navigate} />
         <IndustrySolutions onNavigate={navigate} />
         <Funnel />
         <Platforms />
-        <RankingsShowcase />
-        <WebsitesBuilt onNavigate={navigate} />
         <Pricing onNavigate={navigate} />
         <GrowthSimulator />
         <Roadmap />
         <ResultsMatrix />
-        <Testimonials />
         <AgencyComparison />
         <Faq />
       </>
