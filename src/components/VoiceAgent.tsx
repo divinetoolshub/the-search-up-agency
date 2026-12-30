@@ -60,7 +60,7 @@ function querySiteKnowledge(rawInput: string): KnowledgeMatch {
   if (/(audit|contact|email|phone|call|book|consult|hire|rabta|free)/.test(q)) {
     return {
       reply:
-        "Book a free 30-minute growth audit of your website, ads, and rankings — delivered with a clear plan in 48 hours. Email hello@thesearchup.com or call +1 (555) 014-2025 (Mon–Fri, 9–6).",
+        "Book a free 30-minute growth audit of your website, ads, and rankings — delivered with a clear plan in 48 hours. Email hello@thesearchup.com or call +1 (240) 942-1284 (Mon–Fri, 9–6).",
       section: { id: "contact", label: "Book Free Audit", route: "/contact" },
     };
   }

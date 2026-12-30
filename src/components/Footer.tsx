@@ -6,13 +6,16 @@ import { useInView } from "../lib/hooks";
 import Shape, { type ShapeKind } from "./Shape";
 import Logo from "./Logo";
 
+const INSTAGRAM_URL =
+  "https://www.instagram.com/the.searchup?hvrq=MTZrMnh4endyMHRvMw%3D%3D&utm_source=qr";
+
 const socials = [
-  { i: <FacebookIcon size={18} />, l: "Facebook" },
-  { i: <InstagramIcon size={18} />, l: "Instagram" },
-  { i: <AtSign size={18} />, l: "Email" },
-  { i: <LinkedinIcon size={18} />, l: "LinkedIn" },
-  { i: <YoutubeIcon size={18} />, l: "YouTube" },
-  { i: <Star size={18} fill="currentColor" />, l: "Reviews" },
+  { i: <FacebookIcon size={18} />, l: "Facebook", href: "#top", external: false },
+  { i: <InstagramIcon size={18} />, l: "Instagram", href: INSTAGRAM_URL, external: true },
+  { i: <AtSign size={18} />, l: "Email", href: "mailto:hello@thesearchup.com", external: false },
+  { i: <LinkedinIcon size={18} />, l: "LinkedIn", href: "#top", external: false },
+  { i: <YoutubeIcon size={18} />, l: "YouTube", href: "#top", external: false },
+  { i: <Star size={18} fill="currentColor" />, l: "Reviews", href: "#stories", external: false },
 ];
 
 const pile: { k: ShapeKind | "disc"; c: string; s: number; x: number; r: number }[] = [
@@ -391,7 +394,19 @@ export default function Footer({ onNavigate }: { onNavigate?: (path: string) => 
             <li className="font-semibold text-navy/80">
               <a href="mailto:hello@thesearchup.com" className="hover:text-brand">hello@thesearchup.com</a>
             </li>
-            <li className="font-semibold text-navy/80">+1 (555) 014-2025</li>
+            <li className="font-semibold text-navy/80">
+              <a href="tel:+12409421284" className="hover:text-brand">+1 (240) 942-1284</a>
+            </li>
+            <li className="font-semibold text-navy/80">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-brand"
+              >
+                @the.searchup
+              </a>
+            </li>
             <li className="font-semibold text-navy/80">Mon–Fri · 9–6</li>
           </ul>
         </Reveal>
@@ -401,7 +416,9 @@ export default function Footer({ onNavigate }: { onNavigate?: (path: string) => 
         {socials.map((s, i) => (
           <Reveal key={s.l} variant="scale" delay={i * 60}>
             <a
-              href="#top"
+              href={s.href}
+              target={s.external ? "_blank" : undefined}
+              rel={s.external ? "noopener noreferrer" : undefined}
               aria-label={s.l}
               className="grid h-14 w-14 place-items-center rounded-full bg-mist transition hover:-translate-y-1.5 hover:bg-brand hover:text-white"
             >

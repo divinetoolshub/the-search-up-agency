@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   ArrowLeft,
+  ArrowUpRight,
   CheckCircle2,
   Mail,
   Phone,
@@ -418,15 +419,33 @@ export function ContactPage({ onNavigate }: { onNavigate: (path: string) => void
                   </div>
                 </a>
 
-                <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4">
+                <a
+                  href="tel:+12409421284"
+                  className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/10"
+                >
                   <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand/25 text-sky">
                     <Phone size={18} />
                   </span>
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-wider text-white/50">Phone</div>
-                    <div className="font-bold">+1 (555) 014-2025</div>
+                    <div className="font-bold">+1 (240) 942-1284</div>
                   </div>
-                </div>
+                </a>
+
+                <a
+                  href="https://www.instagram.com/the.searchup?hvrq=MTZrMnh4endyMHRvMw%3D%3D&utm_source=qr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/10"
+                >
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-sky/15 text-sky">
+                    <ArrowUpRight size={18} />
+                  </span>
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-white/50">Instagram</div>
+                    <div className="font-bold">@the.searchup</div>
+                  </div>
+                </a>
 
                 <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4">
                   <span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-500/20 text-emerald-400">
