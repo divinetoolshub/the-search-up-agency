@@ -1,17 +1,20 @@
 import { useEffect, useRef } from "react";
 
-interface SignalNode {
-  ribbon: number;
-  t: number;
+interface FlowStream {
+  x: number;
+  y: number;
+  trail: { x: number; y: number }[];
   speed: number;
-  label?: string;
+  depth: number; // 0.35 (far) -> 1.0 (near)
+  width: number;
+  hue: "brand" | "sky" | "royal";
+  hasSpark: boolean;
 }
 
-const LABELS = ["#1 SEO", "+340%", "MAP PACK", "6.2x ROAS", "AI PICK"];
-
 /**
- * Real-time 3D Perspective Marketing Growth Wave & Conversion Signal Engine.
- * Zero video bytes, instant mobile paint, cursor-reactive 3D tilt, auto-pauses offscreen.
+ * Enhanced 3D-Depth Magnetic Traffic Flow Field for Hero Background.
+ * Multi-segment curved light ribbons flowing upward like live search & ad traffic,
+ * with magnetic cursor swirl, glowing spark heads, and offscreen auto-pause.
  */
 export default function HeroMarketingBg() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -27,7 +30,7 @@ export default function HeroMarketingBg() {
     let dpr = 1;
     let visible = true;
     let raf = 0;
-    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, active: false };
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.75);
@@ -42,10 +45,15 @@ export default function HeroMarketingBg() {
 
     const onMove = (e: MouseEvent) => {
       if (!visible) return;
-      mouse.tx = (e.clientX / window.innerWidth - 0.5) * 2;
-      mouse.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      mouse.tx = e.clientX / window.innerWidth;
+      mouse.ty = e.clientY / window.innerHeight;
+      mouse.active = true;
+    };
+    const onLeave = () => {
+      mouse.active = false;
     };
     window.addEventListener("mousemove", onMove, { passive: true });
+    window.addEventListener("mouseleave", onLeave, { passive: true });
 
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -55,39 +63,26 @@ export default function HeroMarketingBg() {
     );
     io.observe(canvas);
 
-    // 9 layered 3D perspective rising marketing growth ribbons
-    const ribbonCount = 9;
-    const signals: SignalNode[] = Array.from({ length: 14 }, (_, i) => ({
-      ribbon: i % ribbonCount,
-      t: (i * 0.17) % 1,
-      speed: 0.055 + (i % 4) * 0.014,
-      label: i < LABELS.length ? LABELS[i] : undefined,
-    }));
+    const isMobileInit = window.innerWidth < 768;
+    const streamCount = isMobileInit ? 72 : 140;
+    const trailLen = isMobileInit ? 6 : 8;
+    const hues: FlowStream["hue"][] = ["brand", "sky", "royal"];
 
-    // Evaluate 3D point on an upward-sweeping marketing growth ribbon
-    const projectPoint = (t: number, rIdx: number, time: number, mx: number, my: number) => {
-      const depth = rIdx / (ribbonCount - 1); // 0 = front, 1 = far
-      const z = 0.65 + depth * 2.1; // perspective depth
-      const spreadX = (t - 0.5) * 2.6;
-
-      // Upward exponential-like growth curve + fluid marketing wave harmonics
-      const growthLift = Math.pow(t, 1.55) * 0.95 - 0.42;
-      const wave1 = Math.sin(t * 5.2 - time * 1.15 + rIdx * 0.65) * (0.14 + depth * 0.06);
-      const wave2 = Math.cos(t * 2.8 + time * 0.7 - rIdx * 0.4) * 0.07;
-      const ribbonOffset = (depth - 0.5) * 0.62;
-
-      const y3d = -(growthLift + wave1 + wave2 + ribbonOffset);
-      const x3d = spreadX + Math.sin(time * 0.45 + rIdx) * 0.06;
-
-      // Subtle 3D camera tilt from pointer
-      const tiltX = x3d + mx * (0.18 * (1.2 - depth * 0.5));
-      const tiltY = y3d + my * (0.12 * (1.2 - depth * 0.5));
-
-      const fov = Math.min(w, h) * 0.95;
-      const sx = w * 0.5 + (tiltX / z) * fov * (w > 768 ? 1.18 : 1.0);
-      const sy = h * 0.58 + (tiltY / z) * fov * 0.85;
-      return { sx, sy, depth, scale: 1 / z };
-    };
+    const streams: FlowStream[] = Array.from({ length: streamCount }, (_, i) => {
+      const depth = 0.35 + ((i * 19) % 100) / 155; // 0.35..1.0
+      const x = ((i * 73.13 + 17) % 100) / 100;
+      const y = ((i * 41.77 + 29) % 100) / 100;
+      return {
+        x,
+        y,
+        trail: [{ x, y }],
+        speed: (0.0012 + (i % 5) * 0.00035) * (0.65 + depth * 0.75),
+        depth,
+        width: 1.0 + depth * 1.9,
+        hue: hues[i % 3],
+        hasSpark: depth > 0.72 && i % 3 === 0,
+      };
+    });
 
     const t0 = performance.now();
 
@@ -96,116 +91,128 @@ export default function HeroMarketingBg() {
       if (!visible || w === 0 || h === 0) return;
 
       const time = (now - t0) * 0.001;
-      mouse.x += (mouse.tx - mouse.x) * 0.06;
-      mouse.y += (mouse.ty - mouse.y) * 0.06;
+      mouse.x += (mouse.tx - mouse.x) * 0.07;
+      mouse.y += (mouse.ty - mouse.y) * 0.07;
 
       ctx.clearRect(0, 0, w, h);
 
-      const isMobile = w < 640;
-      const steps = isMobile ? 34 : 56;
+      const mxPx = mouse.x * w;
+      const myPx = mouse.y * h;
 
-      // 1. Subtle 3D perspective horizon grid lines (marketing analytics floor)
-      ctx.save();
-      ctx.strokeStyle = "rgba(31, 107, 255, 0.055)";
-      ctx.lineWidth = 1;
-      for (let g = 0; g < 6; g++) {
-        const yPos = h * (0.58 + g * 0.085);
-        ctx.beginPath();
-        ctx.moveTo(0, yPos);
-        ctx.lineTo(w, yPos);
-        ctx.stroke();
+      // Subtle luminous cursor field glow on desktop
+      if (mouse.active && w >= 768) {
+        const g = ctx.createRadialGradient(mxPx, myPx, 0, mxPx, myPx, 240);
+        g.addColorStop(0, "rgba(18, 181, 255, 0.11)");
+        g.addColorStop(0.55, "rgba(31, 107, 255, 0.04)");
+        g.addColorStop(1, "rgba(31, 107, 255, 0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
       }
-      ctx.restore();
 
-      // 2. Draw 3D rising growth ribbons (back-to-front for crisp depth layering)
-      for (let r = ribbonCount - 1; r >= 0; r--) {
-        const depth = r / (ribbonCount - 1);
-        const pts: { sx: number; sy: number; scale: number }[] = [];
+      for (const s of streams) {
+        const px = s.x * w;
+        const py = s.y * h;
 
-        for (let i = 0; i <= steps; i++) {
-          const t = i / steps;
-          pts.push(projectPoint(t, r, time, mouse.x, mouse.y));
-        }
+        // Smooth organic upward-right marketing growth flow vector field
+        const fieldAngle =
+          -Math.PI * 0.34 +
+          Math.sin(s.x * 4.4 + time * 0.75 + s.depth * 1.8) * 0.68 +
+          Math.cos(s.y * 3.6 - time * 0.58) * 0.48;
 
-        // Soft translucent blue growth area under front ribbons
-        if (r === 0 || r === 2 || r === 4) {
-          const areaGrad = ctx.createLinearGradient(0, h * 0.25, 0, h);
-          areaGrad.addColorStop(0, `rgba(18, 181, 255, ${(0.095 - depth * 0.05).toFixed(3)})`);
-          areaGrad.addColorStop(0.55, `rgba(31, 107, 255, ${(0.045 - depth * 0.025).toFixed(3)})`);
-          areaGrad.addColorStop(1, "rgba(31, 107, 255, 0)");
+        let vx = Math.cos(fieldAngle) * s.speed * 1.65;
+        let vy = Math.sin(fieldAngle) * s.speed * 1.65;
 
-          ctx.beginPath();
-          ctx.moveTo(pts[0].sx, h);
-          for (let i = 0; i < pts.length; i++) {
-            ctx.lineTo(pts[i].sx, pts[i].sy);
+        // Magnetic swirl around pointer
+        if (mouse.active) {
+          const dx = mxPx - px;
+          const dy = myPx - py;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 260 && dist > 1) {
+            const pull = (1 - dist / 260) * 0.0028 * s.depth;
+            vx += (-dy / dist) * pull + (dx / dist) * pull * 0.18;
+            vy += (dx / dist) * pull + (dy / dist) * pull * 0.18;
           }
-          ctx.lineTo(pts[pts.length - 1].sx, h);
-          ctx.closePath();
-          ctx.fillStyle = areaGrad;
-          ctx.fill();
         }
 
-        // Glowing 3D growth curve stroke
-        const lineGrad = ctx.createLinearGradient(0, 0, w, 0);
-        const alpha = 0.34 - depth * 0.22;
-        lineGrad.addColorStop(0, `rgba(31, 107, 255, ${(alpha * 0.25).toFixed(3)})`);
-        lineGrad.addColorStop(0.35, `rgba(31, 107, 255, ${alpha.toFixed(3)})`);
-        lineGrad.addColorStop(0.75, `rgba(18, 181, 255, ${(alpha * 1.15).toFixed(3)})`);
-        lineGrad.addColorStop(1, `rgba(14, 165, 233, ${(alpha * 0.3).toFixed(3)})`);
+        let nx = s.x + vx;
+        let ny = s.y + vy;
+        let wrapped = false;
+
+        if (nx > 1.04) {
+          nx = -0.04;
+          wrapped = true;
+        } else if (nx < -0.04) {
+          nx = 1.04;
+          wrapped = true;
+        }
+        if (ny < -0.04) {
+          ny = 1.04;
+          wrapped = true;
+        } else if (ny > 1.04) {
+          ny = -0.04;
+          wrapped = true;
+        }
+
+        s.x = nx;
+        s.y = ny;
+
+        if (wrapped) {
+          s.trail = [{ x: nx, y: ny }];
+          continue;
+        }
+
+        s.trail.push({ x: nx, y: ny });
+        if (s.trail.length > trailLen) s.trail.shift();
+        if (s.trail.length < 2) continue;
+
+        const edge =
+          Math.sin(Math.min(1, Math.max(0, s.x)) * Math.PI) *
+          Math.sin(Math.min(1, Math.max(0, s.y)) * Math.PI);
+        const alpha = edge * (0.2 + s.depth * 0.44);
+        if (alpha <= 0.02) continue;
+
+        const head = s.trail[s.trail.length - 1];
+        const tail = s.trail[0];
+        const hx = head.x * w;
+        const hy = head.y * h;
+        const tx = tail.x * w;
+        const ty = tail.y * h;
+
+        // Smooth tapered gradient ribbon from transparent tail -> glowing head
+        const rgb =
+          s.hue === "sky"
+            ? "18, 181, 255"
+            : s.hue === "royal"
+              ? "37, 99, 235"
+              : "31, 107, 255";
+
+        const grad = ctx.createLinearGradient(tx, ty, hx, hy);
+        grad.addColorStop(0, `rgba(${rgb}, 0)`);
+        grad.addColorStop(0.55, `rgba(${rgb}, ${(alpha * 0.65).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${rgb}, ${alpha.toFixed(3)})`);
 
         ctx.beginPath();
-        for (let i = 0; i < pts.length; i++) {
-          if (i === 0) ctx.moveTo(pts[i].sx, pts[i].sy);
-          else ctx.lineTo(pts[i].sx, pts[i].sy);
+        ctx.moveTo(tx, ty);
+        for (let k = 1; k < s.trail.length; k++) {
+          ctx.lineTo(s.trail[k].x * w, s.trail[k].y * h);
         }
-        ctx.strokeStyle = lineGrad;
-        ctx.lineWidth = Math.max(1, (1 - depth) * 2.4 + 0.7);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = s.width;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
         ctx.stroke();
-      }
 
-      // 3. Streaming conversion pulses & floating marketing telemetry tags along the 3D curves
-      for (const sig of signals) {
-        const curT = (sig.t + time * sig.speed) % 1;
-        const pt = projectPoint(curT, sig.ribbon, time, mouse.x, mouse.y);
-        const edgeFade = Math.sin(curT * Math.PI);
-        const a = edgeFade * (0.85 - pt.depth * 0.5);
-        if (a <= 0.03) continue;
-
-        const radius = Math.max(2.2, 4.4 * pt.scale);
-
-        // Outer pulse halo
-        ctx.beginPath();
-        ctx.arc(pt.sx, pt.sy, radius * 2.8, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(18, 181, 255, ${(a * 0.16).toFixed(3)})`;
-        ctx.fill();
-
-        // Core bright node
-        ctx.beginPath();
-        ctx.arc(pt.sx, pt.sy, radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(31, 107, 255, ${(a * 0.9).toFixed(3)})`;
-        ctx.fill();
-
-        // Subtle floating marketing KPI tag on desktop & front ribbons (away from center headline)
-        if (sig.label && !isMobile && pt.depth < 0.55 && (curT < 0.28 || curT > 0.72)) {
-          ctx.save();
-          ctx.font = "700 10px 'JetBrains Mono', monospace";
-          const tw = ctx.measureText(sig.label).width;
-          const px = pt.sx + 10;
-          const py = pt.sy - 14;
-          const bw = tw + 14;
-          const bh = 20;
-
-          ctx.fillStyle = `rgba(255, 255, 255, ${(a * 0.82).toFixed(3)})`;
-          ctx.strokeStyle = `rgba(31, 107, 255, ${(a * 0.28).toFixed(3)})`;
-          ctx.lineWidth = 1;
+        // Luminous conversion spark head on foreground streams
+        if (s.hasSpark) {
           ctx.beginPath();
-          ctx.roundRect(px, py, bw, bh, 999);
+          ctx.arc(hx, hy, s.width * 3.4, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(18, 181, 255, ${(alpha * 0.22).toFixed(3)})`;
           ctx.fill();
-          ctx.stroke();
 
-          ctx.fillStyle = `rgba(10, 26, 60, ${(a * 0.85).toFixed(3)})`;
-          ctx.fillText(sig.label, px + 7, py + 13.5);
-          ctx.restore();
+          ctx.beginPath();
+          ctx.arc(hx, hy, s.width * 1.05, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${Math.min(1, alpha * 1.3).toFixed(3)})`;
+          ctx.fill();
         }
       }
     };
@@ -217,6 +224,7 @@ export default function HeroMarketingBg() {
       io.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseleave", onLeave);
     };
   }, []);
 
