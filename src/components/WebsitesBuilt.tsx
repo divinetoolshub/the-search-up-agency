@@ -29,13 +29,13 @@ interface BuiltSite {
 const builtSites: BuiltSite[] = [
   {
     id: "photos-by-jeff",
-    name: "Photos by Jeff",
+    name: "Photo's By Jeff",
     category: "featured",
-    location: "Event & Commercial Photography",
-    url: "https://www.photosbyjeff.ca/",
-    displayUrl: "photosbyjeff.ca",
-    phone: "Verified Client",
-    proofBadge: "Featured Client #1",
+    location: "Hazel Park, MI",
+    url: "https://photosbyjeffrey.com/",
+    displayUrl: "photosbyjeffrey.com",
+    phone: "(313) 575-4949",
+    proofBadge: "5.0★ (145) · #1 Map Pack & AI",
   },
   {
     id: "jas-computer",

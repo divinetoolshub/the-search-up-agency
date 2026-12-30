@@ -31,6 +31,41 @@ interface ClientProof {
 const clients: ClientProof[] = [
   {
     num: "/01",
+    name: "Photo's By Jeff",
+    location: "Hazel Park, MI",
+    url: "https://photosbyjeffrey.com/",
+    displayUrl: "photosbyjeffrey.com",
+    headline: "#1 in the Map Pack & #1 Featured in Google AI Overview",
+    desc: "Standing out in Metro Detroit's competitive portrait and event photography market. Full Google Business Profile optimization, local entity authority, and 5.0★ review momentum propelled Photo's By Jeff to #1 in the Map Pack and #1 in Google's AI Overview in Hazel Park, MI.",
+    theme: "blue",
+    kpis: [
+      { val: "5.0★", label: "145 Google reviews", sub: "7+ years in business" },
+      { val: "#1 Rank", label: "Google Map Pack", sub: "Hazel Park, MI" },
+      { val: "AI Overview", label: "#1 Featured Pick", sub: "Portrait & event studio" },
+    ],
+    proofs: [
+      {
+        id: "jeff-maps",
+        tab: "maps",
+        title: "#1 Google Map Pack — Hazel Park, MI",
+        query: "photography services in hazel park mi",
+        badge: "#1 Map Pack 5.0★",
+        image: "/proof/photos-by-jeff-mappack.jpg",
+        alt: "Photo's By Jeff ranking #1 in Google Map Pack for photography services in Hazel Park MI",
+      },
+      {
+        id: "jeff-ai",
+        tab: "ai",
+        title: "Google AI Overview — #1 Recommended Studio",
+        query: "photography services in hazel park mi",
+        badge: "AI Overview #1",
+        image: "/proof/photos-by-jeff-ai-overview.jpg",
+        alt: "Photo's By Jeff featured #1 in Google AI Overview for photography services in Hazel Park MI",
+      },
+    ],
+  },
+  {
+    num: "/02",
     name: "Jas Computer Repairs & Sales",
     location: "Jacksonville, FL",
     url: "https://www.jascomputersrepair.com/",
@@ -74,7 +109,7 @@ const clients: ClientProof[] = [
     ],
   },
   {
-    num: "/02",
+    num: "/03",
     name: "Tax Maven",
     location: "New Windsor & Hudson Valley, NY",
     url: "https://taxmavenaccountingservices.com/",
@@ -118,7 +153,7 @@ const clients: ClientProof[] = [
     ],
   },
   {
-    num: "/03",
+    num: "/04",
     name: "At Home Inspections",
     location: "Auburn, MI",
     url: "https://www.athomeinspectionspro.com/",
@@ -162,7 +197,7 @@ const clients: ClientProof[] = [
     ],
   },
   {
-    num: "/04",
+    num: "/05",
     name: "Restaurant & Commercial Cleaning",
     location: "Fort Worth, TX",
     url: "https://www.restaurantandcommercialprofessionalcleaning.com/",

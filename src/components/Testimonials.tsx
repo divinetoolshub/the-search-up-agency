@@ -6,11 +6,11 @@ import { cn } from "../utils/cn";
 
 const written = [
   {
-    q: "The Search Up transformed our online presence and local search visibility — bringing consistent photography inquiries and bookings every single month.",
-    n: "Photos by Jeff",
-    r: "Featured Photography Client · 5.0★ Rated",
-    metric: "Featured Client #1",
-    url: "https://www.photosbyjeff.ca/",
+    q: "Hitting #1 in the Google Map Pack with 145 five-star reviews and getting featured first in Google's AI Overview in Hazel Park brought nonstop portrait and event bookings.",
+    n: "Photo's By Jeff",
+    r: "Hazel Park, MI · 5.0★ (145 Reviews)",
+    metric: "#1 Map Pack + AI Pick",
+    url: "https://photosbyjeffrey.com/",
     c: "from-brand to-sky",
   },
   {
@@ -57,13 +57,13 @@ const written = [
 
 const videoStories = [
   {
-    q: "From website architecture to local Google search & brand positioning, The Search Up delivered a clean, high-converting online portfolio that books clients effortlessly.",
-    n: "Photos by Jeff",
-    r: "Event, Wedding & Commercial Photography · 5.0★",
+    q: "Ranking #1 in Hazel Park's Google Map Pack alongside 145 five-star reviews and being Google's #1 AI Overview studio recommendation keeps our calendar booked out.",
+    n: "Photo's By Jeff",
+    r: "Hazel Park, MI · 5.0★ (145 Google Reviews)",
     i: "PJ",
-    result: "Featured #1 Client Portfolio & Local SEO Growth",
-    url: "https://www.photosbyjeff.ca/",
-    displayUrl: "photosbyjeff.ca",
+    result: "#1 Google Map Pack + #1 Google AI Overview",
+    url: "https://photosbyjeffrey.com/",
+    displayUrl: "photosbyjeffrey.com",
   },
   {
     q: "Going #1 organic for 'laptop repair in jacksonville fl' and beating national repair chains in Google's AI Overview completely changed our daily walk-in volume.",
