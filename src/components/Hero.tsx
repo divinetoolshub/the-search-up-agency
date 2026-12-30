@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowUpRight, Play } from "lucide-react";
 import Shape from "./Shape";
+import HeroMarketingBg from "./HeroMarketingBg";
 import { Reveal, Tag, Words } from "./Reveal";
 import { useCountUp, useInView } from "../lib/hooks";
 
@@ -26,46 +26,11 @@ const avatars = [
 
 export default function Hero() {
   const [statsRef, statsIn] = useInView<HTMLDivElement>(0.4);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Auto-pause background video when Hero scrolls offscreen to keep scrolling 60fps on mobile
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          vid.play().catch(() => {});
-        } else {
-          vid.pause();
-        }
-      },
-      { threshold: 0.05 },
-    );
-    io.observe(vid);
-    return () => io.disconnect();
-  }, []);
 
   return (
     <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden px-4 pb-16 pt-28 sm:px-10 sm:pb-20 sm:pt-36">
-      {/* Lightweight Marketing & Real-Time Analytics Background Video (blue-graded, faststart, auto-pauses offscreen) */}
-      <video
-        ref={videoRef}
-        src="/hero-marketing.mp4"
-        poster="/hero-marketing-poster.jpg"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.26] sm:opacity-[0.28]"
-      />
-      {/* Crisp frosty white-blue veil so navy headline & CTAs remain 100% sharp */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/75 via-[#f3f8ff]/68 to-white/95"
-      />
+      {/* Real-time 3D Perspective Marketing Growth Wave & Conversion Signal Effect */}
+      <HeroMarketingBg />
       {/* soft background blobs */}
       <div className="pointer-events-none absolute -left-40 top-10 h-[34rem] w-[34rem] rounded-full bg-sky/20 blur-3xl" />
       <div className="pointer-events-none absolute -right-40 top-60 h-[32rem] w-[32rem] rounded-full bg-brand/15 blur-3xl" />
