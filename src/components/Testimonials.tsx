@@ -6,6 +6,14 @@ import { cn } from "../utils/cn";
 
 const written = [
   {
+    q: "The Search Up transformed our online presence and local search visibility — bringing consistent photography inquiries and bookings every single month.",
+    n: "Photos by Jeff",
+    r: "Featured Photography Client · 5.0★ Rated",
+    metric: "Featured Client #1",
+    url: "https://www.photosbyjeff.ca/",
+    c: "from-brand to-sky",
+  },
+  {
     q: "We jumped to #1 organically in Jacksonville for laptop repair and now show up as Google's #1 AI Overview pick ahead of national chains like uBreakiFix.",
     n: "Jas Computer Repairs",
     r: "Jacksonville, FL · 4.9★ (316 Reviews)",
@@ -48,6 +56,15 @@ const written = [
 ];
 
 const videoStories = [
+  {
+    q: "From website architecture to local Google search & brand positioning, The Search Up delivered a clean, high-converting online portfolio that books clients effortlessly.",
+    n: "Photos by Jeff",
+    r: "Event, Wedding & Commercial Photography · 5.0★",
+    i: "PJ",
+    result: "Featured #1 Client Portfolio & Local SEO Growth",
+    url: "https://www.photosbyjeff.ca/",
+    displayUrl: "photosbyjeff.ca",
+  },
   {
     q: "Going #1 organic for 'laptop repair in jacksonville fl' and beating national repair chains in Google's AI Overview completely changed our daily walk-in volume.",
     n: "Jas Computer Repairs & Sales",

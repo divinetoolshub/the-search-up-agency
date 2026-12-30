@@ -1,4 +1,14 @@
 import { useEffect, useRef } from "react";
+import { Store } from "lucide-react";
+import {
+  FacebookIcon,
+  GoogleG,
+  InstagramIcon,
+  LinkedinIcon,
+  MetaIcon,
+  TikTokIcon,
+  YoutubeIcon,
+} from "./BrandIcons";
 import { clamp, stickyProgress, useDirectScroll } from "../lib/hooks";
 
 const VERT_SRC = `
@@ -22,22 +32,17 @@ mat2 rot(float a) {
   return mat2(c, -s, s, c);
 }
 
-// Smooth minimum for organic liquid metaball fusion
 float smin(float a, float b, float k) {
   float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
   return mix(b, a, h) - k * h * (1.0 - h);
 }
 
-// 3D Liquid Blue Sculpture SDF: Twisted Liquid Double-Helix + Fusing Liquid Droplets
 float map(vec3 p) {
-  // Subtle camera/scroll rotation
   p.xz *= rot(uScroll * 4.2 + uTime * 0.28 + uMouse.x * 0.45);
   p.yz *= rot(uMouse.y * 0.25 + sin(uScroll * 3.14159) * 0.18);
 
-  // Organic liquid surface ripple
   float ripple = sin(p.x * 3.2 + uTime * 1.4) * sin(p.y * 2.8 - uTime * 1.1) * sin(p.z * 3.2 + uTime * 0.9) * 0.075;
 
-  // Twisted 3D Liquid Double-Helix Strands
   vec3 q = p;
   float twistAngle = q.y * 1.35 - uScroll * 5.0 - uTime * 0.55;
   q.xz *= rot(twistAngle);
@@ -46,19 +51,16 @@ float map(vec3 p) {
   float strand1 = length(vec2(q.x - radius, q.z)) - (0.24 + 0.05 * sin(q.y * 3.0 + uTime));
   float strand2 = length(vec2(q.x + radius, q.z)) - (0.24 + 0.05 * cos(q.y * 3.0 - uTime));
 
-  // Liquid bridges fusing smoothly between the two strands
   float bridgeY = mod(q.y + 0.55, 1.1) - 0.55;
   float bridge = max(length(vec2(bridgeY, q.z)) - 0.095, abs(q.x) - radius);
 
   float helix = smin(strand1, strand2, 0.22);
   helix = smin(helix, bridge, 0.18);
 
-  // Central morphing liquid mercury core orb
   float coreScale = 0.52 + 0.22 * sin(uScroll * 3.14159);
   vec3 cPos = p - vec3(0.0, sin(uTime * 0.7) * 0.22, 0.0);
   float core = length(cPos) - coreScale;
 
-  // Orbiting liquid droplets that fuse & split organically
   vec3 d1Pos = p - vec3(sin(uTime * 0.9 + uScroll * 4.0) * 1.25, cos(uTime * 0.7) * 0.85, cos(uTime * 0.9) * 0.8);
   vec3 d2Pos = p - vec3(-cos(uTime * 0.8 - uScroll * 3.5) * 1.15, sin(uTime * 0.85) * 0.9, sin(uTime * 0.7) * 0.9);
   float drops = smin(length(d1Pos) - 0.26, length(d2Pos) - 0.22, 0.25);
@@ -80,8 +82,6 @@ vec3 calcNormal(vec3 p) {
 
 void main() {
   vec2 uv = (gl_FragCoord.xy - 0.5 * uRes.xy) / uRes.y;
-
-  // Deep midnight-sapphire ambient backdrop (100% pure blue palette)
   vec3 bg = mix(vec3(0.012, 0.032, 0.095), vec3(0.03, 0.10, 0.28), exp(-length(uv) * 1.65));
 
   vec3 ro = vec3(0.0, 0.0, 3.6);
@@ -92,22 +92,17 @@ void main() {
   for (int i = 0; i < 64; i++) {
     vec3 p = ro + rd * t;
     float d = map(p);
-    if (d < 0.002) {
-      hit = 1.0;
-      break;
-    }
+    if (d < 0.002) { hit = 1.0; break; }
     if (t > 8.5) break;
     t += d * 0.85;
   }
 
   vec3 col = bg;
-
   if (hit > 0.5) {
     vec3 p = ro + rd * t;
     vec3 n = calcNormal(p);
     vec3 v = -rd;
 
-    // 3-Point Studio Liquid Lighting (Pure Cyan + Brand Cobalt + Icy White Specular)
     vec3 l1 = normalize(vec3(1.6, 2.2, 2.5));
     vec3 l2 = normalize(vec3(-2.4, -1.2, 1.4));
     vec3 l3 = normalize(vec3(0.0, 2.6, -1.8));
@@ -118,7 +113,6 @@ void main() {
     float spec2 = pow(max(dot(reflect(-l2, n), v), 0.0), 22.0);
     float fresnel = pow(1.0 - max(dot(n, v), 0.0), 3.2);
 
-    // Iridescent liquid blue refraction tint
     vec3 refDir = reflect(rd, n);
     float envWave = 0.5 + 0.5 * sin(refDir.y * 5.0 + refDir.x * 3.0 + uTime * 0.7);
 
@@ -133,22 +127,34 @@ void main() {
     baseCol += iceWhite * spec1 * 1.35 + electricSky * spec2 * 0.55;
     baseCol += electricSky * max(dot(n, l3), 0.0) * 0.35;
 
-    // Smooth atmospheric depth fade
     float fog = exp(-0.08 * t * t);
     col = mix(bg, baseCol, fog);
   }
 
-  // Subtle vignette & tone mapping
   col = col / (1.0 + col * 0.25);
   col *= 1.0 - 0.28 * dot(uv, uv);
   gl_FragColor = vec4(pow(col, vec3(0.92)), 1.0);
 }
 `;
 
+// 8 Marketing Channels orbiting in 3D space around the Liquid Blue Core
+const ORBIT_CHANNELS = [
+  { id: "gmb", label: "Google Business", sub: "GMB Map Pack", ring: 0, phase: 0.0, bg: "bg-[#1a73e8]", icon: () => <Store size={20} className="text-white" /> },
+  { id: "ig", label: "Instagram", sub: "Reels & Growth", ring: 0, phase: Math.PI * 0.5, bg: "bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af]", icon: () => <InstagramIcon size={20} className="text-white" /> },
+  { id: "fb", label: "Facebook", sub: "Paid & Organic", ring: 0, phase: Math.PI, bg: "bg-[#1877f2]", icon: () => <FacebookIcon size={20} className="text-white" /> },
+  { id: "google", label: "Google SEO", sub: "#1 Rankings", ring: 0, phase: Math.PI * 1.5, bg: "bg-white", icon: () => <GoogleG size={22} /> },
+  { id: "meta", label: "Meta Ads", sub: "6.2x ROAS", ring: 1, phase: Math.PI * 0.25, bg: "bg-white", icon: () => <MetaIcon size={24} /> },
+  { id: "tiktok", label: "TikTok", sub: "Viral Reach", ring: 1, phase: Math.PI * 0.75, bg: "bg-[#0a0f1c]", icon: () => <TikTokIcon size={19} className="text-white" /> },
+  { id: "linkedin", label: "LinkedIn", sub: "B2B Leads", ring: 1, phase: Math.PI * 1.25, bg: "bg-[#0a66c2]", icon: () => <LinkedinIcon size={19} className="text-white" /> },
+  { id: "youtube", label: "YouTube", sub: "Video Ads", ring: 1, phase: Math.PI * 1.75, bg: "bg-[#ff0000]", icon: () => <YoutubeIcon size={20} className="text-white" /> },
+];
+
 export default function Helix3D() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const act1Ref = useRef<HTMLDivElement>(null);
   const act2Ref = useRef<HTMLDivElement>(null);
+  const orbRefs = useRef<(HTMLDivElement | null)[]>([]);
   const scrollRef = useRef(0);
   const mouseRef = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
   const visibleRef = useRef(true);
@@ -186,7 +192,7 @@ export default function Helix3D() {
     0.15,
   );
 
-  // Pure GPU WebGL Shader loop (sleeps automatically when offscreen)
+  // Pure GPU WebGL Shader + 3D Orbiting GMB / Instagram / Facebook Platform Loop
   useEffect(() => {
     const canvas = canvasRef.current;
     const section = sectionRef.current;
@@ -195,45 +201,50 @@ export default function Helix3D() {
     const gl = canvas.getContext("webgl", {
       antialias: false,
       powerPreference: "high-performance",
-      alpha: false,
     });
-    if (!gl) return;
 
-    const compile = (type: number, src: string) => {
-      const sh = gl.createShader(type);
-      if (!sh) return null;
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
-      return sh;
-    };
+    let prog: WebGLProgram | null = null;
+    let uRes: WebGLUniformLocation | null = null;
+    let uTime: WebGLUniformLocation | null = null;
+    let uScroll: WebGLUniformLocation | null = null;
+    let uMouse: WebGLUniformLocation | null = null;
 
-    const vs = compile(gl.VERTEX_SHADER, VERT_SRC);
-    const fs = compile(gl.FRAGMENT_SHADER, FRAG_SRC);
-    if (!vs || !fs) return;
+    if (gl) {
+      const compile = (type: number, src: string) => {
+        const sh = gl.createShader(type);
+        if (!sh) return null;
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+      };
+      const vs = compile(gl.VERTEX_SHADER, VERT_SRC);
+      const fs = compile(gl.FRAGMENT_SHADER, FRAG_SRC);
+      if (vs && fs) {
+        prog = gl.createProgram();
+        if (prog) {
+          gl.attachShader(prog, vs);
+          gl.attachShader(prog, fs);
+          gl.linkProgram(prog);
+          if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+            gl.useProgram(prog);
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+            const aPos = gl.getAttribLocation(prog, "aPos");
+            gl.enableVertexAttribArray(aPos);
+            gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
-    const prog = gl.createProgram();
-    if (!prog) return;
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    gl.useProgram(prog);
-
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const aPos = gl.getAttribLocation(prog, "aPos");
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-    const uRes = gl.getUniformLocation(prog, "uRes");
-    const uTime = gl.getUniformLocation(prog, "uTime");
-    const uScroll = gl.getUniformLocation(prog, "uScroll");
-    const uMouse = gl.getUniformLocation(prog, "uMouse");
+            uRes = gl.getUniformLocation(prog, "uRes");
+            uTime = gl.getUniformLocation(prog, "uTime");
+            uScroll = gl.getUniformLocation(prog, "uScroll");
+            uMouse = gl.getUniformLocation(prog, "uMouse");
+          }
+        }
+      }
+    }
 
     const resize = () => {
-      // Lower pixel ratio on phones for instant load & locked 60fps on mobile GPUs
+      if (!gl) return;
       const cap = window.innerWidth < 768 ? 0.78 : 1.15;
       const dpr = Math.min(window.devicePixelRatio || 1, cap);
       canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
@@ -265,15 +276,55 @@ export default function Helix3D() {
       raf = requestAnimationFrame(render);
       if (!visibleRef.current) return;
 
+      const time = (now - t0) * 0.001;
       const m = mouseRef.current;
       m.x += (m.tx - m.x) * 0.08;
       m.y += (m.ty - m.y) * 0.08;
 
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, (now - t0) * 0.001);
-      gl.uniform1f(uScroll, scrollRef.current);
-      gl.uniform2f(uMouse, m.x, m.y);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      // 1. Render 3D Liquid Blue Chrome WebGL backdrop
+      if (gl && prog) {
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, time);
+        gl.uniform1f(uScroll, scrollRef.current);
+        gl.uniform2f(uMouse, m.x, m.y);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      // 2. Drive 3D Orbiting GMB / Instagram / Facebook / Google / Meta / TikTok / LinkedIn / YouTube nodes
+      const stage = stageRef.current;
+      if (stage) {
+        const sw = stage.clientWidth;
+        const sh = stage.clientHeight;
+        const isMob = sw < 640;
+
+        ORBIT_CHANNELS.forEach((ch, idx) => {
+          const el = orbRefs.current[idx];
+          if (!el) return;
+
+          const dir = ch.ring === 0 ? 1 : -1;
+          const speed = ch.ring === 0 ? 0.34 : 0.26;
+          const ang = ch.phase + dir * (time * speed + scrollRef.current * 2.8);
+
+          // Wide 3D elliptical orbits framing the center headline without blocking it
+          const rx = sw * (ch.ring === 0 ? (isMob ? 0.38 : 0.36) : (isMob ? 0.43 : 0.44));
+          const ry = sh * (ch.ring === 0 ? (isMob ? 0.31 : 0.28) : (isMob ? 0.39 : 0.37));
+          const tilt = ch.ring === 0 ? -0.18 : 0.2;
+
+          const rawX = Math.cos(ang) * rx;
+          const rawY = Math.sin(ang) * ry;
+          const z = Math.sin(ang); // -1 (back) -> +1 (front)
+
+          const x = rawX * Math.cos(tilt) - rawY * Math.sin(tilt) + m.x * (18 + z * 10);
+          const y = rawX * Math.sin(tilt) + rawY * Math.cos(tilt) + m.y * (12 + z * 6);
+
+          const scale = (isMob ? 0.72 : 0.85) + (z + 1) * (isMob ? 0.14 : 0.16);
+          const opacity = 0.48 + (z + 1) * 0.26;
+
+          el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
+          el.style.opacity = opacity.toFixed(3);
+          el.style.zIndex = z > 0 ? "25" : "10";
+        });
+      }
     };
 
     raf = requestAnimationFrame(render);
@@ -290,9 +341,10 @@ export default function Helix3D() {
     <section
       id="helix"
       ref={sectionRef}
-      className="relative h-[62svh] bg-[#030917] text-white md:h-[210vh]"
+      className="relative h-[68svh] bg-[#030917] text-white md:h-[210vh]"
     >
       <div
+        ref={stageRef}
         className="relative flex h-full w-full items-center justify-center overflow-hidden md:sticky md:top-0 md:h-[100svh]"
         style={{
           backgroundImage:
@@ -300,7 +352,38 @@ export default function Helix3D() {
         }}
       >
         {/* Pure GPU WebGL 3D Liquid Blue Chrome Sculpture */}
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full opacity-85" />
+
+        {/* Subtle Glowing 3D Orbital Track Rings */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[58%] w-[74%] -translate-x-1/2 -translate-y-1/2 -rotate-[10deg] rounded-full border border-sky/20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[74%] w-[88%] -translate-x-1/2 -translate-y-1/2 rotate-[11deg] rounded-full border border-dashed border-brand/25"
+        />
+
+        {/* 3D Orbiting Marketing Platforms (GMB, Instagram, Facebook, Google, Meta, TikTok, LinkedIn, YouTube) */}
+        {ORBIT_CHANNELS.map((ch, idx) => (
+          <div
+            key={ch.id}
+            ref={(el) => {
+              orbRefs.current[idx] = el;
+            }}
+            className="pointer-events-none absolute left-1/2 top-1/2 flex items-center gap-2.5 rounded-2xl border border-white/20 bg-[#071430]/80 px-2.5 py-2 shadow-[0_12px_36px_rgba(3,9,23,0.65)] backdrop-blur-xl will-change-transform sm:px-3.5 sm:py-2.5"
+          >
+            <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl shadow-md sm:h-10 sm:w-10 ${ch.bg}`}>
+              {ch.icon()}
+            </span>
+            <div className="hidden pr-1 text-left leading-tight sm:block">
+              <div className="text-xs font-extrabold text-white">{ch.label}</div>
+              <div className="font-mono text-[9px] font-semibold uppercase tracking-wider text-sky">
+                {ch.sub}
+              </div>
+            </div>
+          </div>
+        ))}
 
         {/* Act 1 Kinetic Headline */}
         <div
@@ -308,11 +391,11 @@ export default function Helix3D() {
           className="pointer-events-none relative z-20 flex flex-col items-center justify-center px-4 text-center select-none will-change-transform"
         >
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-sky sm:text-sm sm:tracking-[0.42em]">
-            Fluid Growth Architecture
+            GMB · Social · Paid · SEO
           </span>
           <h2
             className="mt-3 text-[clamp(1.95rem,7.4vw,6.8rem)] font-black leading-[0.95] tracking-[-0.04em] text-white"
-            style={{ textShadow: "0 14px 48px rgba(3,9,23,0.9)" }}
+            style={{ textShadow: "0 14px 48px rgba(3,9,23,0.95)" }}
           >
             STRATEGIC
             <br />
@@ -332,7 +415,7 @@ export default function Helix3D() {
           </span>
           <h2
             className="mt-3 text-[clamp(1.95rem,7.4vw,6.8rem)] font-black leading-[0.95] tracking-[-0.04em] text-white"
-            style={{ textShadow: "0 14px 48px rgba(3,9,23,0.9)" }}
+            style={{ textShadow: "0 14px 48px rgba(3,9,23,0.95)" }}
           >
             THE SEARCH UP
             <br />

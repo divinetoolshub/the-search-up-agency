@@ -28,6 +28,16 @@ interface BuiltSite {
 
 const builtSites: BuiltSite[] = [
   {
+    id: "photos-by-jeff",
+    name: "Photos by Jeff",
+    category: "featured",
+    location: "Event & Commercial Photography",
+    url: "https://www.photosbyjeff.ca/",
+    displayUrl: "photosbyjeff.ca",
+    phone: "Verified Client",
+    proofBadge: "Featured Client #1",
+  },
+  {
     id: "jas-computer",
     name: "Jas Computer Repairs & Sales",
     category: "featured",
