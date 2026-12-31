@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# AI Search & Citation Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://thesearchup.com/sitemap.xml
+# AI Context File: https://thesearchup.com/llms.txt

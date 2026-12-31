@@ -35,6 +35,8 @@ const PricingPage = lazy(() => import("./pages/SubPages").then((m) => ({ default
 function readRoute(): string {
   const hash = window.location.hash.replace(/^#/, "");
   if (hash.startsWith("/")) return hash;
+  const path = window.location.pathname;
+  if (path && path !== "/") return path.replace(/\/+$/, "");
   return "/";
 }
 
