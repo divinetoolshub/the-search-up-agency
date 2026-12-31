@@ -135,18 +135,23 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
               const active = currentPath === x.path;
               return (
                 <li key={x.path}>
-                  <button
-                    type="button"
-                    onClick={() => go(x.path)}
+                  <a
+                    href={x.path}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                        e.preventDefault();
+                        go(x.path);
+                      }
+                    }}
                     className={cn(
-                      "rounded-full px-4 py-2 transition",
+                      "inline-block rounded-full px-4 py-2 transition",
                       active
                         ? "bg-brand text-white"
                         : "text-navy/75 hover:bg-navy hover:text-white",
                     )}
                   >
                     {x.label}
-                  </button>
+                  </a>
                 </li>
               );
             })}
@@ -173,10 +178,15 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   {megaServices.map((s) => {
                     const Icon = s.icon;
                     return (
-                      <button
+                      <a
                         key={s.slug}
-                        type="button"
-                        onClick={() => go(s.slug)}
+                        href={s.slug}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                            e.preventDefault();
+                            go(s.slug);
+                          }
+                        }}
                         className="group flex items-start gap-3 rounded-2xl p-3 text-left transition hover:bg-mist"
                       >
                         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand transition group-hover:bg-brand group-hover:text-white">
@@ -190,7 +200,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
                             {s.desc}
                           </div>
                         </div>
-                      </button>
+                      </a>
                     );
                   })}
                 </div>

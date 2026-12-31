@@ -32,12 +32,30 @@ const CaseStudiesPage = lazy(() => import("./pages/SubPages").then((m) => ({ def
 const ContactPage = lazy(() => import("./pages/SubPages").then((m) => ({ default: m.ContactPage })));
 const PricingPage = lazy(() => import("./pages/SubPages").then((m) => ({ default: m.PricingPage })));
 
+const PAGE_TITLES: Record<string, string> = {
+  "/": "The Search Up — Digital Growth Agency",
+  "/services/seo": "SEO & Local Map Pack Services — The Search Up",
+  "/services/paid-ads": "Paid Ads & PPC Management — The Search Up",
+  "/services/social-media": "Social Media Management — The Search Up",
+  "/services/content": "Content Marketing Services — The Search Up",
+  "/services/web-design": "Web Design & CRO Engineering — The Search Up",
+  "/services/branding": "Brand Identity & Design Systems — The Search Up",
+  "/case-studies": "Client Case Studies & Live Rankings — The Search Up",
+  "/pricing": "Transparent SEO & Paid Ads Pricing — The Search Up",
+  "/about": "About The Search Up — Digital Growth Agency",
+  "/contact": "Book a Free 30-Min Growth Audit — The Search Up",
+};
+
 function readRoute(): string {
+  // Support legacy #/ links by upgrading them seamlessly to clean URLs
   const hash = window.location.hash.replace(/^#/, "");
-  if (hash.startsWith("/")) return hash;
-  const path = window.location.pathname;
-  if (path && path !== "/") return path.replace(/\/+$/, "");
-  return "/";
+  if (hash.startsWith("/")) {
+    const cleanHash = hash.replace(/\/+$/, "") || "/";
+    window.history.replaceState(null, "", cleanHash);
+    return cleanHash;
+  }
+  const path = window.location.pathname.replace(/\/+$/, "");
+  return path || "/";
 }
 
 export default function App() {
@@ -45,21 +63,32 @@ export default function App() {
   const [showTop, setShowTop] = useState(false);
 
   const navigate = (path: string) => {
-    const clean = path.startsWith("/") ? path : `/${path}`;
-    if (clean === "/") {
-      window.history.pushState(null, "", "#/");
-    } else {
-      window.location.hash = clean;
+    const normalized = (path.startsWith("/") ? path : `/${path}`).replace(/\/+$/, "") || "/";
+    if (window.location.pathname !== normalized || window.location.hash) {
+      window.history.pushState(null, "", normalized);
     }
-    setRoute(clean);
+    setRoute(normalized);
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   };
 
   useEffect(() => {
-    const onHash = () => setRoute(readRoute());
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    const onPop = () => setRoute(readRoute());
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("hashchange", onPop);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("hashchange", onPop);
+    };
   }, []);
+
+  // Keep <title> and <link rel="canonical"> in sync with the active clean URL
+  useEffect(() => {
+    document.title = PAGE_TITLES[route] ?? "The Search Up — Digital Growth Agency";
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = `https://thesearchup.com${route === "/" ? "/" : route}`;
+    }
+  }, [route]);
 
   // Lightweight scroll progress bar only — NO root --sy style invalidation!
   useEffect(() => {

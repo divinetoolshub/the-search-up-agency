@@ -359,13 +359,18 @@ export default function Footer({ onNavigate }: { onNavigate?: (path: string) => 
           <ul className="mt-4 space-y-2.5">
             {footerServiceLinks.map((x) => (
               <li key={x.path}>
-                <button
-                  type="button"
-                  onClick={() => go(x.path)}
+                <a
+                  href={x.path}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                      e.preventDefault();
+                      go(x.path);
+                    }
+                  }}
                   className="font-semibold text-navy/80 transition hover:text-brand"
                 >
                   {x.label}
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -376,13 +381,18 @@ export default function Footer({ onNavigate }: { onNavigate?: (path: string) => 
           <ul className="mt-4 space-y-2.5">
             {footerCompanyLinks.map((x) => (
               <li key={x.path}>
-                <button
-                  type="button"
-                  onClick={() => go(x.path)}
+                <a
+                  href={x.path}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                      e.preventDefault();
+                      go(x.path);
+                    }
+                  }}
                   className="font-semibold text-navy/80 transition hover:text-brand"
                 >
                   {x.label}
-                </button>
+                </a>
               </li>
             ))}
           </ul>
